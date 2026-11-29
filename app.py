@@ -2,56 +2,53 @@ import streamlit as st
 import pandas as pd
 import joblib
 
-==========================================
 
-1. KONFIGURASI HALAMAN
-
-==========================================
+# ==================================================
+# 1. KONFIGURASI HALAMAN
+# ==================================================
 
 st.set_page_config(
-page_title="Prediksi Status Pinjaman",
-page_icon="🏦",
-layout="centered"
+    page_title="Prediksi Status Pinjaman",
+    page_icon="🏦",
+    layout="centered"
 )
 
 st.title("🏦 PREDIKSI STATUS PINJAMAN")
 
 st.write(
-"Aplikasi ini digunakan untuk memprediksi "
-"status pinjaman berdasarkan data pemohon."
+    "Aplikasi ini digunakan untuk memprediksi "
+    "status pinjaman berdasarkan data pemohon."
 )
 
-==========================================
 
-2. LOAD MODEL
-
-==========================================
+# ==================================================
+# 2. LOAD MODEL MACHINE LEARNING
+# ==================================================
 
 @st.cache_resource
 def load_model():
-return joblib.load("model_status_pinjaman.pkl")
+    return joblib.load("model_status_pinjaman.pkl")
+
 
 try:
-model = load_model()
+    model = load_model()
 
 except Exception as e:
-st.error(f"Gagal memuat model: {e}")
-st.stop()
+    st.error(f"Gagal memuat model: {e}")
+    st.stop()
 
-==========================================
 
-3. FORMAT RUPIAH
-
-==========================================
+# ==================================================
+# 3. FORMAT RUPIAH
+# ==================================================
 
 def format_rupiah(nilai):
-return "Rp" + f"{nilai:,.0f}".replace(",", ".")
+    return "Rp" + f"{nilai:,.0f}".replace(",", ".")
 
-==========================================
 
-4. DATA PEMOHON
-
-==========================================
+# ==================================================
+# 4. DATA PEMOHON
+# ==================================================
 
 st.header("Data Pemohon")
 
@@ -59,101 +56,100 @@ col1, col2 = st.columns(2)
 
 with col1:
 
-usia = st.number_input(  
-    "Usia",  
-    min_value=18,  
-    max_value=70,  
-    value=30,  
-    step=1  
-)  
+    usia = st.number_input(
+        "Usia",
+        min_value=18,
+        max_value=70,
+        value=30,
+        step=1
+    )
 
-status_pekerjaan = st.selectbox(  
-    "Status Pekerjaan",  
-    [  
-        "Bekerja",  
-        "Mahasiswa",  
-        "Wiraswasta"  
-    ]  
-)  
+    status_pekerjaan = st.selectbox(
+        "Status Pekerjaan",
+        [
+            "Bekerja",
+            "Mahasiswa",
+            "Wiraswasta"
+        ]
+    )
 
-lama_bekerja_tahun = st.number_input(  
-    "Lama Bekerja (Tahun)",  
-    min_value=0.0,  
-    max_value=39.9,  
-    value=5.0,  
-    step=0.5  
-)  
+    lama_bekerja_tahun = st.number_input(
+        "Lama Bekerja (Tahun)",
+        min_value=0.0,
+        max_value=39.9,
+        value=5.0,
+        step=0.5
+    )
 
-pendapatan_tahunan = st.number_input(  
-    "Pendapatan Tahunan (Rp)",  
-    min_value=15000,  
-    max_value=250000,  
-    value=50000,  
-    step=1000  
-)  
+    pendapatan_tahunan = st.number_input(
+        "Pendapatan Tahunan (Rp)",
+        min_value=15000,
+        max_value=250000,
+        value=50000,
+        step=1000
+    )
 
-skor_kredit = st.number_input(  
-    "Skor Kredit",  
-    min_value=348,  
-    max_value=850,  
-    value=643,  
-    step=1  
-)  
+    skor_kredit = st.number_input(
+        "Skor Kredit",
+        min_value=348,
+        max_value=850,
+        value=643,
+        step=1
+    )
 
-lama_riwayat_kredit_tahun = st.number_input(  
-    "Lama Riwayat Kredit (Tahun)",  
-    min_value=0.0,  
-    max_value=30.0,  
-    value=5.0,  
-    step=0.5  
-)
+    lama_riwayat_kredit_tahun = st.number_input(
+        "Lama Riwayat Kredit (Tahun)",
+        min_value=0.0,
+        max_value=30.0,
+        value=5.0,
+        step=0.5
+    )
+
 
 with col2:
 
-aset_tabungan = st.number_input(  
-    "Aset Tabungan (Rp)",  
-    min_value=0,  
-    max_value=300000,  
-    value=10000,  
-    step=1000  
-)  
+    aset_tabungan = st.number_input(
+        "Aset Tabungan (Rp)",
+        min_value=0,
+        max_value=300000,
+        value=10000,
+        step=1000
+    )
 
-hutang_saat_ini = st.number_input(  
-    "Hutang Saat Ini (Rp)",  
-    min_value=60,  
-    max_value=163344,  
-    value=5000,  
-    step=500  
-)  
+    hutang_saat_ini = st.number_input(
+        "Hutang Saat Ini (Rp)",
+        min_value=60,
+        max_value=163344,
+        value=5000,
+        step=500
+    )
 
-gagal_bayar_tercatat = st.selectbox(  
-    "Pernah Gagal Bayar?",  
-    [0, 1],  
-    format_func=lambda x:  
-        "Tidak" if x == 0 else "Ya"  
-)  
+    gagal_bayar_tercatat = st.selectbox(
+        "Pernah Gagal Bayar?",
+        [0, 1],
+        format_func=lambda x: "Tidak" if x == 0 else "Ya"
+    )
 
-tunggakan_2thn_terakhir = st.number_input(  
-    "Jumlah Tunggakan 2 Tahun Terakhir",  
-    min_value=0,  
-    max_value=9,  
-    value=0,  
-    step=1  
-)  
+    tunggakan_2thn_terakhir = st.number_input(
+        "Jumlah Tunggakan 2 Tahun Terakhir",
+        min_value=0,
+        max_value=9,
+        value=0,
+        step=1
+    )
 
-catatan_negatif = st.number_input(  
-    "Jumlah Catatan Negatif",  
-    min_value=0,  
-    max_value=4,  
-    value=0,  
-    step=1  
-)
+    catatan_negatif = st.number_input(
+        "Jumlah Catatan Negatif",
+        min_value=0,
+        max_value=4,
+        value=0,
+        step=1
+    )
 
-==========================================
 
-5. INFORMASI PINJAMAN
-
-==========================================
+# ==================================================
+# 5. INFORMASI PINJAMAN
+# ==================================================
 
 st.header("Informasi Pinjaman")
 
@@ -161,358 +157,357 @@ col3, col4 = st.columns(2)
 
 with col3:
 
-tipe_produk = st.selectbox(  
-    "Tipe Produk",  
-    [  
-        "Kartu Kredit",  
-        "Kredit Berjalan",  
-        "Pinjaman Pribadi"  
-    ]  
-)  
+    tipe_produk = st.selectbox(
+        "Tipe Produk",
+        [
+            "Kartu Kredit",
+            "Kredit Berjalan",
+            "Pinjaman Pribadi"
+        ]
+    )
 
-tujuan_pinjaman = st.selectbox(  
-    "Tujuan Pinjaman",  
-    [  
-        "Bisnis",  
-        "Konsolidasi Hutang",  
-        "Medis",  
-        "Pendidikan",  
-        "Pribadi",  
-        "Renovasi Rumah"  
-    ]  
-)
+    tujuan_pinjaman = st.selectbox(
+        "Tujuan Pinjaman",
+        [
+            "Bisnis",
+            "Konsolidasi Hutang",
+            "Medis",
+            "Pendidikan",
+            "Pribadi",
+            "Renovasi Rumah"
+        ]
+    )
+
 
 with col4:
 
-jumlah_pinjaman = st.number_input(  
-    "Jumlah Pinjaman (Rp)",  
-    min_value=500,  
-    max_value=100000,  
-    value=10000,  
-    step=500  
-)  
+    jumlah_pinjaman = st.number_input(
+        "Jumlah Pinjaman (Rp)",
+        min_value=500,
+        max_value=100000,
+        value=10000,
+        step=500
+    )
 
-suku_bunga = st.number_input(  
-    "Suku Bunga (%)",  
-    min_value=6.0,  
-    max_value=23.0,  
-    value=15.0,  
-    step=0.5  
-)
+    suku_bunga = st.number_input(
+        "Suku Bunga (%)",
+        min_value=6.0,
+        max_value=23.0,
+        value=15.0,
+        step=0.5
+    )
 
-==========================================
 
-6. SIMULASI BUNGA FLAT
-
-==========================================
+# ==================================================
+# 6. SIMULASI BUNGA FLAT
+# ==================================================
 
 st.header("Simulasi Angsuran")
 
 tenor_pinjaman = st.number_input(
-"Tenor Pinjaman (Bulan)",
-min_value=1,
-value=12,
-step=1
+    "Tenor Pinjaman (Bulan)",
+    min_value=1,
+    value=12,
+    step=1
 )
 
-Perhitungan bunga flat
+# Perhitungan bunga flat
 
 bunga_total = (
-jumlah_pinjaman
-* (suku_bunga / 100)
-* (tenor_pinjaman / 12)
+    jumlah_pinjaman
+    * (suku_bunga / 100)
+    * (tenor_pinjaman / 12)
 )
 
 total_pembayaran = (
-jumlah_pinjaman + bunga_total
+    jumlah_pinjaman + bunga_total
 )
 
 angsuran_pokok = (
-jumlah_pinjaman / tenor_pinjaman
+    jumlah_pinjaman / tenor_pinjaman
 )
 
 angsuran_bunga = (
-bunga_total / tenor_pinjaman
+    bunga_total / tenor_pinjaman
 )
 
 angsuran_bulanan = (
-angsuran_pokok + angsuran_bunga
+    angsuran_pokok + angsuran_bunga
 )
 
-Menampilkan simulasi angsuran
+
+# Menampilkan simulasi angsuran
 
 col5, col6 = st.columns(2)
 
 with col5:
 
-st.metric(  
-    "Total Bunga",  
-    format_rupiah(bunga_total)  
-)  
+    st.metric(
+        "Total Bunga",
+        format_rupiah(bunga_total)
+    )
 
-st.metric(  
-    "Total Pembayaran",  
-    format_rupiah(total_pembayaran)  
-)
+    st.metric(
+        "Total Pembayaran",
+        format_rupiah(total_pembayaran)
+    )
+
 
 with col6:
 
-st.metric(  
-    "Angsuran Pokok/Bulan",  
-    format_rupiah(angsuran_pokok)  
-)  
+    st.metric(
+        "Angsuran Pokok/Bulan",
+        format_rupiah(angsuran_pokok)
+    )
 
-st.metric(  
-    "Angsuran Bulanan",  
-    format_rupiah(angsuran_bulanan)  
-)
+    st.metric(
+        "Angsuran Bulanan",
+        format_rupiah(angsuran_bulanan)
+    )
 
-==========================================
 
-7. PERHITUNGAN RASIO
-
-==========================================
+# ==================================================
+# 7. PERHITUNGAN RASIO
+# ==================================================
 
 rasio_hutang_terhadap_pendapatan = (
-hutang_saat_ini / pendapatan_tahunan
-if pendapatan_tahunan > 0 else 0
+    hutang_saat_ini / pendapatan_tahunan
+    if pendapatan_tahunan > 0 else 0
 )
 
 rasio_pinjaman_terhadap_pendapatan = (
-jumlah_pinjaman / pendapatan_tahunan
-if pendapatan_tahunan > 0 else 0
+    jumlah_pinjaman / pendapatan_tahunan
+    if pendapatan_tahunan > 0 else 0
 )
 
 rasio_pembayaran_terhadap_pendapatan = (
-jumlah_pinjaman / (3 * pendapatan_tahunan)
-if pendapatan_tahunan > 0 else 0
+    jumlah_pinjaman / (3 * pendapatan_tahunan)
+    if pendapatan_tahunan > 0 else 0
 )
 
-==========================================
 
-8. INDIKATOR RIWAYAT BERMASALAH
-
-==========================================
+# ==================================================
+# 8. INDIKATOR RIWAYAT BERMASALAH
+# ==================================================
 
 indikator_riwayat_bermasalah = int(
-gagal_bayar_tercatat > 0
-or tunggakan_2thn_terakhir > 0
-or catatan_negatif > 0
+    gagal_bayar_tercatat > 0
+    or tunggakan_2thn_terakhir > 0
+    or catatan_negatif > 0
 )
 
-==========================================
 
-9. DATA UNTUK PREDIKSI
-
-==========================================
+# ==================================================
+# 9. DATA UNTUK PREDIKSI
+# ==================================================
 
 data = pd.DataFrame([{
 
-"usia": usia,  
-"status_pekerjaan": status_pekerjaan,  
-"lama_bekerja_tahun": lama_bekerja_tahun,  
-"pendapatan_tahunan": pendapatan_tahunan,  
-"skor_kredit": skor_kredit,  
-"lama_riwayat_kredit_tahun": lama_riwayat_kredit_tahun,  
-"aset_tabungan": aset_tabungan,  
-"hutang_saat_ini": hutang_saat_ini,  
-"gagal_bayar_tercatat": gagal_bayar_tercatat,  
-"tunggakan_2thn_terakhir": tunggakan_2thn_terakhir,  
-"catatan_negatif": catatan_negatif,  
-"tipe_produk": tipe_produk,  
-"tujuan_pinjaman": tujuan_pinjaman,  
-"jumlah_pinjaman": jumlah_pinjaman,  
-"suku_bunga": suku_bunga,  
-"rasio_hutang_terhadap_pendapatan": rasio_hutang_terhadap_pendapatan,  
-"rasio_pinjaman_terhadap_pendapatan": rasio_pinjaman_terhadap_pendapatan,  
-"rasio_pembayaran_terhadap_pendapatan": rasio_pembayaran_terhadap_pendapatan,  
-"indikator_riwayat_bermasalah": indikator_riwayat_bermasalah
+    "usia": usia,
+    "status_pekerjaan": status_pekerjaan,
+    "lama_bekerja_tahun": lama_bekerja_tahun,
+    "pendapatan_tahunan": pendapatan_tahunan,
+    "skor_kredit": skor_kredit,
+    "lama_riwayat_kredit_tahun": lama_riwayat_kredit_tahun,
+    "aset_tabungan": aset_tabungan,
+    "hutang_saat_ini": hutang_saat_ini,
+    "gagal_bayar_tercatat": gagal_bayar_tercatat,
+    "tunggakan_2thn_terakhir": tunggakan_2thn_terakhir,
+    "catatan_negatif": catatan_negatif,
+    "tipe_produk": tipe_produk,
+    "tujuan_pinjaman": tujuan_pinjaman,
+    "jumlah_pinjaman": jumlah_pinjaman,
+    "suku_bunga": suku_bunga,
+    "rasio_hutang_terhadap_pendapatan": rasio_hutang_terhadap_pendapatan,
+    "rasio_pinjaman_terhadap_pendapatan": rasio_pinjaman_terhadap_pendapatan,
+    "rasio_pembayaran_terhadap_pendapatan": rasio_pembayaran_terhadap_pendapatan,
+    "indikator_riwayat_bermasalah": indikator_riwayat_bermasalah
 
 }])
 
-==========================================
 
-10. TOMBOL PREDIKSI
-
-==========================================
+# ==================================================
+# 10. TOMBOL PREDIKSI
+# ==================================================
 
 st.divider()
 
 if st.button(
-"Prediksi Status Pinjaman",
-use_container_width=True
+    "Prediksi Status Pinjaman",
+    use_container_width=True
 ):
 
-try:  
+    try:
 
-    # Melakukan prediksi  
-    hasil = model.predict(data)[0]  
+        # Melakukan prediksi
+        hasil = model.predict(data)[0]
 
-    # Pemetaan kelas  
-    label_kelas = {  
-        0: "Pinjaman Ditolak",  
-        1: "Pinjaman Diterima"  
-    }  
+        # Pemetaan kelas prediksi
+        label_kelas = {
+            0: "Pinjaman Ditolak",
+            1: "Pinjaman Diterima"
+        }
 
-    hasil_label = label_kelas.get(  
-        int(hasil),  
-        "Status Tidak Diketahui"  
-    )  
+        hasil_label = label_kelas.get(
+            int(hasil),
+            "Status Tidak Diketahui"
+        )
 
-    st.header("Hasil Prediksi")  
+        # Menampilkan hasil prediksi
+        st.header("Hasil Prediksi")
 
-    # Menampilkan hasil prediksi  
-    if int(hasil) == 1:  
+        if int(hasil) == 1:
+            st.success(hasil_label)
 
-        st.success(hasil_label)  
+        elif int(hasil) == 0:
+            st.error(hasil_label)
 
-    elif int(hasil) == 0:  
-
-        st.error(hasil_label)  
-
-    else:  
-
-        st.warning(hasil_label)  
+        else:
+            st.warning(hasil_label)
 
 
-    # ==================================  
-    # 11. PROBABILITAS PREDIKSI  
-    # ==================================  
-    if hasattr(model, "predict_proba"):  
+        # ==================================================
+        # 11. PROBABILITAS PREDIKSI
+        # ==================================================
 
-        probabilitas = model.predict_proba(data)[0]  
+        if hasattr(model, "predict_proba"):
 
-        # Mengambil probabilitas berdasarkan kelas  
-        probabilitas_kelas = {  
-            int(kelas): float(nilai)  
-            for kelas, nilai in zip(  
-                model.classes_,  
-                probabilitas  
-            )  
-        }  
+            probabilitas = model.predict_proba(data)[0]
 
-        prob_ditolak = (  
-            probabilitas_kelas.get(0, 0) * 100  
-        )  
+            # Mengambil probabilitas berdasarkan kelas
+            probabilitas_kelas = {
+                int(kelas): float(nilai)
+                for kelas, nilai in zip(
+                    model.classes_,
+                    probabilitas
+                )
+            }
 
-        prob_diterima = (  
-            probabilitas_kelas.get(1, 0) * 100  
-        )  
+            prob_ditolak = (
+                probabilitas_kelas.get(0, 0) * 100
+            )
 
-
-        # ==================================  
-        # 12. KARTU PROBABILITAS  
-        # ==================================  
-        st.subheader("Probabilitas Prediksi")  
-
-        card1, card2 = st.columns(2)  
-
-        with card1:  
-
-            st.metric(  
-                label="Pinjaman Ditolak",  
-                value=f"{prob_ditolak:.2f}%"  
-            )  
-
-        with card2:  
-
-            st.metric(  
-                label="Pinjaman Diterima",  
-                value=f"{prob_diterima:.2f}%"  
-            )  
+            prob_diterima = (
+                probabilitas_kelas.get(1, 0) * 100
+            )
 
 
-        # ==================================  
-        # 13. DIAGRAM DONAT  
-        # ==================================  
-        st.subheader("Visualisasi Probabilitas")  
+            # ==================================================
+            # 12. KARTU PROBABILITAS
+            # ==================================================
 
-        chart_data = pd.DataFrame({  
-            "Status Pinjaman": [  
-                "Pinjaman Ditolak",  
-                "Pinjaman Diterima"  
-            ],  
-            "Persentase": [  
-                prob_ditolak,  
-                prob_diterima  
-            ]  
-        })  
+            st.subheader("Probabilitas Prediksi")
 
-        donut_chart = {  
-            "mark": {  
-                "type": "arc",  
-                "innerRadius": 75,  
-                "outerRadius": 120  
-            },  
-            "encoding": {  
-                "theta": {  
-                    "field": "Persentase",  
-                    "type": "quantitative"  
-                },  
-                "color": {  
-                    "field": "Status Pinjaman",  
-                    "type": "nominal",  
-                    "scale": {  
-                        "domain": [  
-                            "Pinjaman Ditolak",  
-                            "Pinjaman Diterima"  
-                        ],  
-                        "range": [  
-                            "#FF0000",  
-                            "#008000"  
-                        ]  
-                    },  
-                    "legend": {  
-                        "title": "Status Pinjaman",  
-                        "orient": "bottom"  
-                    }  
-                },  
-                "tooltip": [  
-                    {  
-                        "field": "Status Pinjaman",  
-                        "type": "nominal"  
-                    },  
-                    {  
-                        "field": "Persentase",  
-                        "type": "quantitative",  
-                        "format": ".2f"  
-                    }  
-                ]  
-            },  
-            "view": {  
-                "stroke": None  
-            }  
-        }  
+            card1, card2 = st.columns(2)
 
-        st.vega_lite_chart(  
-            chart_data,  
-            donut_chart,  
-            use_container_width=True  
-        )  
+            with card1:
+
+                st.metric(
+                    label="Pinjaman Ditolak",
+                    value=f"{prob_ditolak:.2f}%"
+                )
+
+            with card2:
+
+                st.metric(
+                    label="Pinjaman Diterima",
+                    value=f"{prob_diterima:.2f}%"
+                )
 
 
-    # ==================================  
-    # 14. KETERANGAN  
-    # ==================================  
-    st.caption(  
-        "Hasil prediksi merupakan estimasi berdasarkan pola data yang digunakan untuk melatih model."  
-    )  
+            # ==================================================
+            # 13. DIAGRAM DONAT
+            # ==================================================
+
+            st.subheader("Visualisasi Probabilitas")
+
+            chart_data = pd.DataFrame({
+                "Status Pinjaman": [
+                    "Pinjaman Ditolak",
+                    "Pinjaman Diterima"
+                ],
+                "Persentase": [
+                    prob_ditolak,
+                    prob_diterima
+                ]
+            })
+
+            donut_chart = {
+                "mark": {
+                    "type": "arc",
+                    "innerRadius": 75,
+                    "outerRadius": 120
+                },
+                "encoding": {
+                    "theta": {
+                        "field": "Persentase",
+                        "type": "quantitative"
+                    },
+                    "color": {
+                        "field": "Status Pinjaman",
+                        "type": "nominal",
+                        "scale": {
+                            "domain": [
+                                "Pinjaman Ditolak",
+                                "Pinjaman Diterima"
+                            ],
+                            "range": [
+                                "#FF0000",
+                                "#008000"
+                            ]
+                        },
+                        "legend": {
+                            "title": "Status Pinjaman",
+                            "orient": "bottom"
+                        }
+                    },
+                    "tooltip": [
+                        {
+                            "field": "Status Pinjaman",
+                            "type": "nominal"
+                        },
+                        {
+                            "field": "Persentase",
+                            "type": "quantitative",
+                            "format": ".2f"
+                        }
+                    ]
+                },
+                "view": {
+                    "stroke": None
+                }
+            }
+
+            st.vega_lite_chart(
+                chart_data,
+                donut_chart,
+                use_container_width=True
+            )
 
 
-except Exception as e:  
+        # ==================================================
+        # 14. KETERANGAN HASIL PREDIKSI
+        # ==================================================
 
-    st.error(  
-        f"Terjadi kesalahan saat melakukan prediksi: {e}"  
-    )
+        st.caption(
+            "Hasil prediksi merupakan estimasi berdasarkan "
+            "pola data yang digunakan untuk melatih model."
+        )
 
-==========================================
 
-15. INFORMASI APLIKASI
+    except Exception as e:
 
-==========================================
+        st.error(
+            f"Terjadi kesalahan saat melakukan prediksi: {e}"
+        )
+
+
+# ==================================================
+# 15. INFORMASI APLIKASI
+# ==================================================
 
 st.divider()
 
 st.caption(
-"Aplikasi Prediksi Status Pinjaman"
-)
+    "Aplikasi Prediksi Status Pinjaman"
+    )
