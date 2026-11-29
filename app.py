@@ -452,8 +452,8 @@ if st.button(
                                 "Pinjaman Diterima"
                             ],
                             "range": [
-                                "#FF0000",
-                                "#008000"
+                                "#FF5757",
+                                "#1FFF93"
                             ]
                         },
                         "legend": {
