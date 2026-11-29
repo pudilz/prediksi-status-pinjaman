@@ -32,6 +32,7 @@ def load_model():
 
 try:
     model = load_model()
+
 except Exception as e:
     st.error(f"Gagal memuat model: {e}")
     st.stop()
@@ -65,7 +66,11 @@ with col1:
 
     status_pekerjaan = st.selectbox(
         "Status Pekerjaan",
-        ["Bekerja", "Mahasiswa", "Wiraswasta"]
+        [
+            "Bekerja",
+            "Mahasiswa",
+            "Wiraswasta"
+        ]
     )
 
     lama_bekerja_tahun = st.number_input(
@@ -100,6 +105,7 @@ with col1:
         step=0.5
     )
 
+
 with col2:
 
     aset_tabungan = st.number_input(
@@ -121,7 +127,8 @@ with col2:
     gagal_bayar_tercatat = st.selectbox(
         "Pernah Gagal Bayar?",
         [0, 1],
-        format_func=lambda x: "Tidak" if x == 0 else "Ya"
+        format_func=lambda x:
+            "Tidak" if x == 0 else "Ya"
     )
 
     tunggakan_2thn_terakhir = st.number_input(
@@ -172,6 +179,7 @@ with col3:
         ]
     )
 
+
 with col4:
 
     jumlah_pinjaman = st.number_input(
@@ -204,20 +212,33 @@ tenor_pinjaman = st.number_input(
     step=1
 )
 
+
 # Perhitungan bunga flat
+
 bunga_total = (
     jumlah_pinjaman
     * (suku_bunga / 100)
     * (tenor_pinjaman / 12)
 )
 
-total_pembayaran = jumlah_pinjaman + bunga_total
+total_pembayaran = (
+    jumlah_pinjaman + bunga_total
+)
 
-angsuran_pokok = jumlah_pinjaman / tenor_pinjaman
+angsuran_pokok = (
+    jumlah_pinjaman / tenor_pinjaman
+)
 
-angsuran_bunga = bunga_total / tenor_pinjaman
+angsuran_bunga = (
+    bunga_total / tenor_pinjaman
+)
 
-angsuran_bulanan = angsuran_pokok + angsuran_bunga
+angsuran_bulanan = (
+    angsuran_pokok + angsuran_bunga
+)
+
+
+# Menampilkan simulasi angsuran
 
 col5, col6 = st.columns(2)
 
@@ -232,6 +253,7 @@ with col5:
         "Total Pembayaran",
         format_rupiah(total_pembayaran)
     )
+
 
 with col6:
 
@@ -250,19 +272,19 @@ with col6:
 # 7. PERHITUNGAN RASIO
 # ==========================================
 
-# Rumus mengikuti fitur yang digunakan
-# pada dataset pelatihan.
-
 rasio_hutang_terhadap_pendapatan = (
     hutang_saat_ini / pendapatan_tahunan
+    if pendapatan_tahunan > 0 else 0
 )
 
 rasio_pinjaman_terhadap_pendapatan = (
     jumlah_pinjaman / pendapatan_tahunan
+    if pendapatan_tahunan > 0 else 0
 )
 
 rasio_pembayaran_terhadap_pendapatan = (
     jumlah_pinjaman / (3 * pendapatan_tahunan)
+    if pendapatan_tahunan > 0 else 0
 )
 
 
@@ -293,15 +315,18 @@ data = pd.DataFrame([{
 
     "skor_kredit": skor_kredit,
 
-    "lama_riwayat_kredit_tahun": lama_riwayat_kredit_tahun,
+    "lama_riwayat_kredit_tahun":
+        lama_riwayat_kredit_tahun,
 
     "aset_tabungan": aset_tabungan,
 
     "hutang_saat_ini": hutang_saat_ini,
 
-    "gagal_bayar_tercatat": gagal_bayar_tercatat,
+    "gagal_bayar_tercatat":
+        gagal_bayar_tercatat,
 
-    "tunggakan_2thn_terakhir": tunggakan_2thn_terakhir,
+    "tunggakan_2thn_terakhir":
+        tunggakan_2thn_terakhir,
 
     "catatan_negatif": catatan_negatif,
 
@@ -341,16 +366,39 @@ if st.button(
 
     try:
 
-        # Prediksi kelas
+        # Melakukan prediksi
         hasil = model.predict(data)[0]
 
-        st.header("📊 Hasil Prediksi")
 
-        st.info(
-            f"Hasil prediksi model: Kelas {hasil}"
+        # Pemetaan kelas ke status pinjaman
+        label_kelas = {
+            0: "Pinjaman Ditolak",
+            1: "Pinjaman Diterima"
+        }
+
+        hasil_label = label_kelas.get(
+            int(hasil),
+            "Status Tidak Diketahui"
         )
 
-        # Probabilitas prediksi
+
+        # Menampilkan hasil prediksi
+        st.header("📊 Hasil Prediksi")
+
+        if int(hasil) == 1:
+
+            st.success(hasil_label)
+
+        elif int(hasil) == 0:
+
+            st.error(hasil_label)
+
+        else:
+
+            st.warning(hasil_label)
+
+
+        # Menampilkan probabilitas prediksi
         if hasattr(model, "predict_proba"):
 
             probabilitas = model.predict_proba(data)[0]
@@ -362,15 +410,23 @@ if st.button(
                 probabilitas
             ):
 
+                nama_kelas = label_kelas.get(
+                    int(kelas),
+                    f"Kelas {kelas}"
+                )
+
                 st.write(
-                    f"Kelas {kelas}: {nilai * 100:.2f}%"
+                    f"{nama_kelas}: {nilai * 100:.2f}%"
                 )
 
                 st.progress(float(nilai))
 
+
         st.caption(
-            "Hasil prediksi merupakan estimasi berdasarkan pola data yang digunakan untuk melatih model."
+            "Hasil prediksi merupakan estimasi berdasarkan "
+            "pola data yang digunakan untuk melatih model."
         )
+
 
     except Exception as e:
 
@@ -388,4 +444,4 @@ st.divider()
 st.caption(
     "Aplikasi Prediksi Status Pinjaman "
     "| Menggunakan algoritma Random Forest"
-)
+    )
