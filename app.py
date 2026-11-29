@@ -4,7 +4,7 @@ import joblib
 
 
 # ==========================================
-# KONFIGURASI HALAMAN
+# 1. KONFIGURASI HALAMAN
 # ==========================================
 
 st.set_page_config(
@@ -13,9 +13,16 @@ st.set_page_config(
     layout="centered"
 )
 
+st.title("🏦 Prediksi Status Pinjaman")
+
+st.write(
+    "Aplikasi ini digunakan untuk memprediksi "
+    "status pinjaman berdasarkan data pemohon."
+)
+
 
 # ==========================================
-# MEMUAT MODEL
+# 2. LOAD MODEL
 # ==========================================
 
 @st.cache_resource
@@ -23,11 +30,15 @@ def load_model():
     return joblib.load("model_status_pinjaman.pkl")
 
 
-model = load_model()
+try:
+    model = load_model()
+except Exception as e:
+    st.error(f"Gagal memuat model: {e}")
+    st.stop()
 
 
 # ==========================================
-# FUNGSI FORMAT RUPIAH
+# 3. FORMAT RUPIAH
 # ==========================================
 
 def format_rupiah(nilai):
@@ -35,144 +46,156 @@ def format_rupiah(nilai):
 
 
 # ==========================================
-# JUDUL APLIKASI
+# 4. DATA PEMOHON
 # ==========================================
 
-st.title("🏦 Prediksi Status Pinjaman")
+st.header("📋 Data Pemohon")
 
-st.write(
-    "Aplikasi ini digunakan untuk memprediksi status kelayakan "
-    "pinjaman berdasarkan data calon peminjam."
-)
+col1, col2 = st.columns(2)
 
-st.divider()
+with col1:
 
+    usia = st.number_input(
+        "Usia",
+        min_value=18,
+        max_value=70,
+        value=30,
+        step=1
+    )
 
-# ==========================================
-# DATA CALON PEMINJAM
-# ==========================================
+    status_pekerjaan = st.selectbox(
+        "Status Pekerjaan",
+        ["Bekerja", "Mahasiswa", "Wiraswasta"]
+    )
 
-st.header("📝 Data Calon Peminjam")
+    lama_bekerja_tahun = st.number_input(
+        "Lama Bekerja (Tahun)",
+        min_value=0.0,
+        max_value=39.9,
+        value=5.0,
+        step=0.5
+    )
 
-usia = st.number_input(
-    "Usia",
-    min_value=18,
-    max_value=100,
-    value=30
-)
+    pendapatan_tahunan = st.number_input(
+        "Pendapatan Tahunan",
+        min_value=15000,
+        max_value=250000,
+        value=50000,
+        step=1000
+    )
 
-status_pekerjaan = st.selectbox(
-    "Status Pekerjaan",
-    ["Bekerja", "Mahasiswa", "Wiraswasta"]
-)
+    skor_kredit = st.number_input(
+        "Skor Kredit",
+        min_value=348,
+        max_value=850,
+        value=643,
+        step=1
+    )
 
-lama_bekerja_tahun = st.number_input(
-    "Lama Bekerja (Tahun)",
-    min_value=0.0,
-    value=5.0,
-    step=0.5
-)
+    lama_riwayat_kredit_tahun = st.number_input(
+        "Lama Riwayat Kredit (Tahun)",
+        min_value=0.0,
+        max_value=30.0,
+        value=5.0,
+        step=0.5
+    )
 
-pendapatan_tahunan = st.number_input(
-    "Pendapatan Tahunan (Rp)",
-    min_value=0.0,
-    value=50000.0,
-    step=1000.0,
-    format="%.0f"
-)
+with col2:
 
-skor_kredit = st.number_input(
-    "Skor Kredit",
-    min_value=0,
-    max_value=1000,
-    value=650
-)
+    aset_tabungan = st.number_input(
+        "Aset Tabungan",
+        min_value=0,
+        max_value=300000,
+        value=10000,
+        step=1000
+    )
 
-lama_riwayat_kredit_tahun = st.number_input(
-    "Lama Riwayat Kredit (Tahun)",
-    min_value=0.0,
-    value=5.0,
-    step=0.5
-)
+    hutang_saat_ini = st.number_input(
+        "Hutang Saat Ini",
+        min_value=60,
+        max_value=163344,
+        value=5000,
+        step=500
+    )
 
-aset_tabungan = st.number_input(
-    "Aset Tabungan (Rp)",
-    min_value=0.0,
-    value=10000.0,
-    step=1000.0,
-    format="%.0f"
-)
+    gagal_bayar_tercatat = st.selectbox(
+        "Pernah Gagal Bayar?",
+        [0, 1],
+        format_func=lambda x: "Tidak" if x == 0 else "Ya"
+    )
 
-hutang_saat_ini = st.number_input(
-    "Hutang Saat Ini (Rp)",
-    min_value=0.0,
-    value=5000.0,
-    step=1000.0,
-    format="%.0f"
-)
+    tunggakan_2thn_terakhir = st.number_input(
+        "Jumlah Tunggakan 2 Tahun Terakhir",
+        min_value=0,
+        max_value=9,
+        value=0,
+        step=1
+    )
 
-gagal_bayar_tercatat = st.selectbox(
-    "Pernah Gagal Bayar?",
-    [0, 1],
-    format_func=lambda x: "Tidak" if x == 0 else "Ya"
-)
-
-tunggakan_2thn_terakhir = st.number_input(
-    "Jumlah Tunggakan dalam 2 Tahun Terakhir",
-    min_value=0,
-    value=0
-)
-
-catatan_negatif = st.number_input(
-    "Jumlah Catatan Negatif Kredit",
-    min_value=0,
-    value=0
-)
-
-tipe_produk = st.selectbox(
-    "Tipe Produk Pinjaman",
-    [
-        "Kartu Kredit",
-        "Kredit Berjalan",
-        "Pinjaman Pribadi"
-    ]
-)
-
-tujuan_pinjaman = st.selectbox(
-    "Tujuan Pinjaman",
-    [
-        "Bisnis",
-        "Konsolidasi Hutang",
-        "Medis",
-        "Pendidikan",
-        "Pribadi",
-        "Renovasi Rumah"
-    ]
-)
+    catatan_negatif = st.number_input(
+        "Jumlah Catatan Negatif",
+        min_value=0,
+        max_value=4,
+        value=0,
+        step=1
+    )
 
 
 # ==========================================
-# DATA PENGAJUAN PINJAMAN
+# 5. INFORMASI PINJAMAN
 # ==========================================
 
-st.divider()
-st.header("💰 Data Pengajuan Pinjaman")
+st.header("💰 Informasi Pinjaman")
 
-jumlah_pinjaman = st.number_input(
-    "Jumlah Pinjaman (Rp)",
-    min_value=0.0,
-    value=10000.0,
-    step=1000.0,
-    format="%.0f"
-)
+col3, col4 = st.columns(2)
 
-suku_bunga = st.number_input(
-    "Suku Bunga Tahunan (%)",
-    min_value=0.0,
-    max_value=100.0,
-    value=5.0,
-    step=0.5
-)
+with col3:
+
+    tipe_produk = st.selectbox(
+        "Tipe Produk",
+        [
+            "Kartu Kredit",
+            "Kredit Berjalan",
+            "Pinjaman Pribadi"
+        ]
+    )
+
+    tujuan_pinjaman = st.selectbox(
+        "Tujuan Pinjaman",
+        [
+            "Bisnis",
+            "Konsolidasi Hutang",
+            "Medis",
+            "Pendidikan",
+            "Pribadi",
+            "Renovasi Rumah"
+        ]
+    )
+
+with col4:
+
+    jumlah_pinjaman = st.number_input(
+        "Jumlah Pinjaman",
+        min_value=500,
+        max_value=100000,
+        value=10000,
+        step=500
+    )
+
+    suku_bunga = st.number_input(
+        "Suku Bunga (%)",
+        min_value=6.0,
+        max_value=23.0,
+        value=15.0,
+        step=0.5
+    )
+
+
+# ==========================================
+# 6. SIMULASI BUNGA FLAT
+# ==========================================
+
+st.header("🧮 Simulasi Angsuran")
 
 tenor_pinjaman = st.number_input(
     "Tenor Pinjaman (Bulan)",
@@ -181,102 +204,40 @@ tenor_pinjaman = st.number_input(
     step=1
 )
 
-
-# ==========================================
-# PERHITUNGAN ANGSURAN BUNGA FLAT
-# ==========================================
-
-st.divider()
-st.header("📊 Simulasi Angsuran Pinjaman")
-
-# Menghitung total bunga dengan metode flat
+# Perhitungan bunga flat
 bunga_total = (
     jumlah_pinjaman
     * (suku_bunga / 100)
     * (tenor_pinjaman / 12)
 )
 
-# Menghitung total pembayaran
 total_pembayaran = jumlah_pinjaman + bunga_total
 
-# Menghitung angsuran per bulan
 angsuran_pokok = jumlah_pinjaman / tenor_pinjaman
+
 angsuran_bunga = bunga_total / tenor_pinjaman
 
 angsuran_bulanan = angsuran_pokok + angsuran_bunga
 
-st.write("**Rincian Perhitungan:**")
+col5, col6 = st.columns(2)
 
-st.write(
-    f"Pokok Pinjaman: **{format_rupiah(jumlah_pinjaman)}**"
-)
+with col5:
 
-st.write(
-    f"Total Bunga: **{format_rupiah(bunga_total)}**"
-)
-
-st.write(
-    f"Total Pembayaran: **{format_rupiah(total_pembayaran)}**"
-)
-
-st.success(
-    f"Estimasi Angsuran Bulanan: {format_rupiah(angsuran_bulanan)}"
-)
-
-
-# ==========================================
-# PERHITUNGAN RASIO OTOMATIS
-# ==========================================
-
-st.divider()
-st.header("📈 Perhitungan Rasio Keuangan")
-
-# Rasio Hutang terhadap Pendapatan
-if pendapatan_tahunan > 0:
-    rasio_hutang_terhadap_pendapatan = (
-        hutang_saat_ini / pendapatan_tahunan
-    )
-else:
-    rasio_hutang_terhadap_pendapatan = 0
-
-
-# Rasio Pinjaman terhadap Pendapatan
-if pendapatan_tahunan > 0:
-    rasio_pinjaman_terhadap_pendapatan = (
-        jumlah_pinjaman / pendapatan_tahunan
-    )
-else:
-    rasio_pinjaman_terhadap_pendapatan = 0
-
-
-# Rasio Pembayaran terhadap Pendapatan
-# Mengikuti perhitungan fitur yang digunakan pada versi sebelumnya.
-if pendapatan_tahunan > 0:
-    rasio_pembayaran_terhadap_pendapatan = (
-        jumlah_pinjaman / (3 * pendapatan_tahunan)
-    )
-else:
-    rasio_pembayaran_terhadap_pendapatan = 0
-
-
-# Menampilkan hasil rasio
-col1, col2 = st.columns(2)
-
-with col1:
     st.metric(
-        "Rasio Hutang / Pendapatan",
-        f"{rasio_hutang_terhadap_pendapatan:.4f}"
+        "Total Bunga",
+        format_rupiah(bunga_total)
     )
 
     st.metric(
-        "Rasio Pinjaman / Pendapatan",
-        f"{rasio_pinjaman_terhadap_pendapatan:.4f}"
+        "Total Pembayaran",
+        format_rupiah(total_pembayaran)
     )
 
-with col2:
+with col6:
+
     st.metric(
-        "Rasio Pembayaran / Pendapatan",
-        f"{rasio_pembayaran_terhadap_pendapatan:.4f}"
+        "Angsuran Pokok/Bulan",
+        format_rupiah(angsuran_pokok)
     )
 
     st.metric(
@@ -286,7 +247,89 @@ with col2:
 
 
 # ==========================================
-# TOMBOL PREDIKSI
+# 7. PERHITUNGAN RASIO
+# ==========================================
+
+# Rumus mengikuti fitur yang digunakan
+# pada dataset pelatihan.
+
+rasio_hutang_terhadap_pendapatan = (
+    hutang_saat_ini / pendapatan_tahunan
+)
+
+rasio_pinjaman_terhadap_pendapatan = (
+    jumlah_pinjaman / pendapatan_tahunan
+)
+
+rasio_pembayaran_terhadap_pendapatan = (
+    jumlah_pinjaman / (3 * pendapatan_tahunan)
+)
+
+
+# ==========================================
+# 8. INDIKATOR RIWAYAT BERMASALAH
+# ==========================================
+
+indikator_riwayat_bermasalah = int(
+    gagal_bayar_tercatat > 0
+    or tunggakan_2thn_terakhir > 0
+    or catatan_negatif > 0
+)
+
+
+# ==========================================
+# 9. DATA UNTUK PREDIKSI
+# ==========================================
+
+data = pd.DataFrame([{
+
+    "usia": usia,
+
+    "status_pekerjaan": status_pekerjaan,
+
+    "lama_bekerja_tahun": lama_bekerja_tahun,
+
+    "pendapatan_tahunan": pendapatan_tahunan,
+
+    "skor_kredit": skor_kredit,
+
+    "lama_riwayat_kredit_tahun": lama_riwayat_kredit_tahun,
+
+    "aset_tabungan": aset_tabungan,
+
+    "hutang_saat_ini": hutang_saat_ini,
+
+    "gagal_bayar_tercatat": gagal_bayar_tercatat,
+
+    "tunggakan_2thn_terakhir": tunggakan_2thn_terakhir,
+
+    "catatan_negatif": catatan_negatif,
+
+    "tipe_produk": tipe_produk,
+
+    "tujuan_pinjaman": tujuan_pinjaman,
+
+    "jumlah_pinjaman": jumlah_pinjaman,
+
+    "suku_bunga": suku_bunga,
+
+    "rasio_hutang_terhadap_pendapatan":
+        rasio_hutang_terhadap_pendapatan,
+
+    "rasio_pinjaman_terhadap_pendapatan":
+        rasio_pinjaman_terhadap_pendapatan,
+
+    "rasio_pembayaran_terhadap_pendapatan":
+        rasio_pembayaran_terhadap_pendapatan,
+
+    "indikator_riwayat_bermasalah":
+        indikator_riwayat_bermasalah
+
+}])
+
+
+# ==========================================
+# 10. TOMBOL PREDIKSI
 # ==========================================
 
 st.divider()
@@ -296,64 +339,53 @@ if st.button(
     use_container_width=True
 ):
 
-    # Membuat indikator riwayat bermasalah
-    indikator_riwayat_bermasalah = int(
-        gagal_bayar_tercatat > 0
-        or tunggakan_2thn_terakhir > 0
-        or catatan_negatif > 0
-    )
+    try:
 
-    # Membuat DataFrame untuk prediksi
-    data = pd.DataFrame([{
-        "usia": usia,
-        "status_pekerjaan": status_pekerjaan,
-        "lama_bekerja_tahun": lama_bekerja_tahun,
-        "pendapatan_tahunan": pendapatan_tahunan,
-        "skor_kredit": skor_kredit,
-        "lama_riwayat_kredit_tahun": lama_riwayat_kredit_tahun,
-        "aset_tabungan": aset_tabungan,
-        "hutang_saat_ini": hutang_saat_ini,
-        "gagal_bayar_tercatat": gagal_bayar_tercatat,
-        "tunggakan_2thn_terakhir": tunggakan_2thn_terakhir,
-        "catatan_negatif": catatan_negatif,
-        "tipe_produk": tipe_produk,
-        "tujuan_pinjaman": tujuan_pinjaman,
-        "jumlah_pinjaman": jumlah_pinjaman,
-        "suku_bunga": suku_bunga,
-        "rasio_hutang_terhadap_pendapatan":
-            rasio_hutang_terhadap_pendapatan,
-        "rasio_pinjaman_terhadap_pendapatan":
-            rasio_pinjaman_terhadap_pendapatan,
-        "rasio_pembayaran_terhadap_pendapatan":
-            rasio_pembayaran_terhadap_pendapatan,
-        "indikator_riwayat_bermasalah":
-            indikator_riwayat_bermasalah
-    }])
+        # Prediksi kelas
+        hasil = model.predict(data)[0]
 
-    # Melakukan prediksi
-    hasil = model.predict(data)[0]
+        st.header("📊 Hasil Prediksi")
 
-    # Menampilkan hasil prediksi
-    st.divider()
-    st.header("📋 Hasil Prediksi")
+        st.info(
+            f"Hasil prediksi model: Kelas {hasil}"
+        )
 
-    st.write(f"**Status Pinjaman:** {hasil}")
+        # Probabilitas prediksi
+        if hasattr(model, "predict_proba"):
 
-    # Menampilkan probabilitas jika model mendukungnya
-    if hasattr(model, "predict_proba"):
-        probabilitas = model.predict_proba(data)[0]
+            probabilitas = model.predict_proba(data)[0]
 
-        st.subheader("Probabilitas Prediksi")
+            st.subheader("Probabilitas Prediksi")
 
-        for i, nilai in enumerate(probabilitas):
-            nama_kelas = model.classes_[i]
+            for kelas, nilai in zip(
+                model.classes_,
+                probabilitas
+            ):
 
-            st.write(
-                f"Probabilitas kelas {nama_kelas}: "
-                f"**{nilai * 100:.2f}%**"
-            )
+                st.write(
+                    f"Kelas {kelas}: {nilai * 100:.2f}%"
+                )
 
-    st.info(
-        "Hasil prediksi merupakan estimasi berdasarkan pola data "
-        "yang digunakan untuk melatih model."
-    )
+                st.progress(float(nilai))
+
+        st.caption(
+            "Hasil prediksi merupakan estimasi berdasarkan pola data yang digunakan untuk melatih model."
+        )
+
+    except Exception as e:
+
+        st.error(
+            f"Terjadi kesalahan saat melakukan prediksi: {e}"
+        )
+
+
+# ==========================================
+# 11. INFORMASI APLIKASI
+# ==========================================
+
+st.divider()
+
+st.caption(
+    "Aplikasi Prediksi Status Pinjaman "
+    "| Menggunakan algoritma Random Forest"
+)
