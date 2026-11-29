@@ -82,10 +82,10 @@ with col1:
     )
 
     pendapatan_tahunan = st.number_input(
-        "Pendapatan Tahunan",
-        min_value=15000,
-        max_value=250000,
-        value=50000,
+        "Pendapatan Tahunan (Rp)",
+        format_rupiah(min_value=15000),
+        format_rupiah(max_value=250000),
+        format_rupiah(value=50000),
         step=1000
     )
 
@@ -109,7 +109,7 @@ with col1:
 with col2:
 
     aset_tabungan = st.number_input(
-        "Aset Tabungan",
+        "Aset Tabungan (Rp)",
         min_value=0,
         max_value=300000,
         value=10000,
@@ -117,7 +117,7 @@ with col2:
     )
 
     hutang_saat_ini = st.number_input(
-        "Hutang Saat Ini",
+        "Hutang Saat Ini (Rp)",
         min_value=60,
         max_value=163344,
         value=5000,
@@ -183,7 +183,7 @@ with col3:
 with col4:
 
     jumlah_pinjaman = st.number_input(
-        "Jumlah Pinjaman",
+        "Jumlah Pinjaman (Rp)",
         min_value=500,
         max_value=100000,
         value=10000,
@@ -442,6 +442,5 @@ if st.button(
 st.divider()
 
 st.caption(
-    "Aplikasi Prediksi Status Pinjaman "
-    "| Menggunakan algoritma Random Forest"
+    "Aplikasi Prediksi Status Pinjaman"
     )
