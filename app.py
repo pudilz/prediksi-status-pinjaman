@@ -558,7 +558,7 @@ st.divider()
 st.caption(
     "Aplikasi Prediksi Status Pinjaman"
 )    "#2A9D8F"
-                            ]
+                            
                         },
                         "legend": {
                             "title": "Status Pinjaman",
