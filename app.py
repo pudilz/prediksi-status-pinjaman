@@ -1,3 +1,4 @@
+
 import streamlit as st
 import pandas as pd
 import joblib
@@ -39,11 +40,11 @@ except Exception as e:
 
 
 # ==================================================
-# 3. FORMAT RUPIAH
+# 3. FORMAT DOLLAR AMERIKA (USD)
 # ==================================================
 
-def format_rupiah(nilai):
-    return "Rp" + f"{nilai:,.0f}".replace(",", ".")
+def format_usd(nilai):
+    return "$" + f"{nilai:,.2f}"
 
 
 # ==================================================
@@ -82,7 +83,7 @@ with col1:
     )
 
     pendapatan_tahunan = st.number_input(
-        "Pendapatan Tahunan (Rp)",
+        "Pendapatan Tahunan (USD)",
         min_value=15000,
         max_value=250000,
         value=50000,
@@ -109,7 +110,7 @@ with col1:
 with col2:
 
     aset_tabungan = st.number_input(
-        "Aset Tabungan (Rp)",
+        "Aset Tabungan (USD)",
         min_value=0,
         max_value=300000,
         value=10000,
@@ -117,7 +118,7 @@ with col2:
     )
 
     hutang_saat_ini = st.number_input(
-        "Hutang Saat Ini (Rp)",
+        "Hutang Saat Ini (USD)",
         min_value=60,
         max_value=163344,
         value=5000,
@@ -182,7 +183,7 @@ with col3:
 with col4:
 
     jumlah_pinjaman = st.number_input(
-        "Jumlah Pinjaman (Rp)",
+        "Jumlah Pinjaman (USD)",
         min_value=500,
         max_value=100000,
         value=10000,
@@ -244,12 +245,12 @@ with col5:
 
     st.metric(
         "Total Bunga",
-        format_rupiah(bunga_total)
+        format_usd(bunga_total)
     )
 
     st.metric(
         "Total Pembayaran",
-        format_rupiah(total_pembayaran)
+        format_usd(total_pembayaran)
     )
 
 
@@ -257,12 +258,12 @@ with col6:
 
     st.metric(
         "Angsuran Pokok/Bulan",
-        format_rupiah(angsuran_pokok)
+        format_usd(angsuran_pokok)
     )
 
     st.metric(
         "Angsuran Bulanan",
-        format_rupiah(angsuran_bulanan)
+        format_usd(angsuran_bulanan)
     )
 
 
@@ -509,5 +510,5 @@ if st.button(
 st.divider()
 
 st.caption(
-    "Aplikasi Prediksi Status Pinjaman"
-    )
+    "Aplikasi Prediksi Status Pinjaman (USD)"
+)
