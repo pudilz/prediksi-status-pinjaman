@@ -27,39 +27,32 @@ def pindah_halaman(nama):
 
 CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap');
 
 :root {
-    --paper: #EEF1EA;
-    --sheet: #F9FAF6;
-    --ink: #101B33;
-    --muted: #55607A;
-    --rule: #C5CDBF;
-    --ok: #1F6F4A;
-    --bad: #B8321F;
+    --bg: #F6F7F9;
+    --surface: #FFFFFF;
+    --ink: #14181F;
+    --muted: #5F6B7A;
+    --line: #E1E5EA;
+    --line-strong: #C9D0D8;
+    --ok: #2E7D5B;
+    --bad: #B54A3C;
 }
 
 html, body, .stApp, .stApp * {
-    font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+    font-family: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
 }
-.stApp {
-    background-color: var(--paper);
-    background-image: repeating-linear-gradient(
-        to bottom, transparent 0, transparent 31px,
-        rgba(16, 27, 51, 0.045) 31px, rgba(16, 27, 51, 0.045) 32px
-    );
-}
+.stApp { background: var(--bg); }
 
 #MainMenu, footer { visibility: hidden; }
 header[data-testid="stHeader"] { background: transparent; }
 
 .block-container {
-    max-width: 1080px !important;
+    max-width: 1000px !important;
     padding-top: 1.5rem !important;
     padding-bottom: 4rem !important;
 }
-
-h1, h2, h3 { color: var(--ink); }
 
 /* ---------- Bar atas ---------- */
 .topbar {
@@ -67,199 +60,113 @@ h1, h2, h3 { color: var(--ink); }
     justify-content: space-between;
     align-items: baseline;
     gap: 12px;
-    padding-bottom: 10px;
-    border-bottom: 3px double var(--ink);
+    padding-bottom: 14px;
     margin-bottom: 14px;
+    border-bottom: 1px solid var(--line);
 }
-.topbar .brand {
-    font-weight: 800;
-    font-stretch: 112%;
-    font-size: 1.05rem;
-    color: var(--ink);
-}
+.topbar .brand { font-weight: 600; font-size: 1rem; color: var(--ink); }
 .topbar .topnote { color: var(--muted); font-size: 0.85rem; }
 
-/* ---------- Hero ---------- */
+/* ---------- Beranda ---------- */
 .hero-title {
-    font-weight: 800;
-    font-stretch: 112%;
-    font-size: 3.1rem;
-    line-height: 1.04;
-    letter-spacing: -0.02em;
+    font-weight: 600;
+    font-size: 3rem;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
     color: var(--ink);
-    margin: 2.6rem 0 1.2rem 0;
+    max-width: 38rem;
+    margin: 4.5rem 0 1.2rem 0;
 }
 .hero-text {
     color: var(--muted);
-    font-size: 1.08rem;
-    line-height: 1.6;
-    max-width: 30rem;
-    margin-bottom: 1.8rem;
+    font-size: 1.1rem;
+    line-height: 1.65;
+    max-width: 34rem;
+    margin-bottom: 2rem;
 }
 
-/* ---------- Lembar contoh ---------- */
-.slip {
-    position: relative;
-    background: var(--sheet);
-    border: 1px solid rgba(16, 27, 51, 0.35);
-    border-radius: 2px;
-    padding: 20px 24px 86px 24px;
-    margin-top: 2.2rem;
-}
-.slip-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    font-weight: 700;
-    font-stretch: 108%;
-    color: var(--ink);
-    padding-bottom: 8px;
-    margin-bottom: 8px;
-    border-bottom: 3px double var(--ink);
-}
-.slip-head .tag { font-weight: 500; font-stretch: 100%; font-size: 0.8rem; color: var(--muted); }
-
-.lr {
-    display: flex;
-    align-items: baseline;
-    padding: 7px 0;
-    color: var(--ink);
-    font-size: 0.97rem;
-}
-.lr i {
-    flex: 1;
-    border-bottom: 1px dotted rgba(16, 27, 51, 0.55);
-    margin: 0 8px;
-    transform: translateY(-3px);
-}
-.lr b { font-weight: 700; font-variant-numeric: tabular-nums; }
-.lr.total { font-weight: 700; }
-
-/* ---------- Cap ---------- */
-.stamp {
-    display: inline-block;
-    border: 4px double var(--c, var(--ok));
-    color: var(--c, var(--ok));
-    padding: 4px 18px;
-    font-weight: 800;
-    font-stretch: 125%;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    font-size: 1.9rem;
-    line-height: 1.2;
-    transform: rotate(-6deg);
-    mix-blend-mode: multiply;
-    opacity: 0.92;
-    border-radius: 3px;
-}
-.stamp.bad { --c: var(--bad); }
-.stamp.slam { animation: slam 0.45s cubic-bezier(.2, .9, .3, 1.15) both; }
-@keyframes slam {
-    0%   { transform: rotate(-14deg) scale(1.9); opacity: 0; }
-    55%  { opacity: 1; }
-    100% { transform: rotate(-6deg) scale(1); opacity: 0.92; }
-}
-@media (prefers-reduced-motion: reduce) { .stamp.slam { animation: none; } }
-
-.slip .stamp-pos { position: absolute; right: 22px; bottom: 18px; }
-
-/* ---------- Bagian umum ---------- */
 .sec {
-    font-weight: 800;
-    font-stretch: 110%;
-    font-size: 1.35rem;
+    font-weight: 600;
+    font-size: 1.1rem;
     color: var(--ink);
-    border-top: 3px double var(--ink);
-    padding-top: 10px;
-    margin: 3.4rem 0 0.6rem 0;
+    margin: 5rem 0 0.6rem 0;
 }
-.sec-sub { color: var(--muted); margin-bottom: 0.6rem; }
 
 .lg-row {
     display: grid;
-    grid-template-columns: 2.2rem 1fr 1.8fr;
+    grid-template-columns: 2rem 14rem 1fr;
     gap: 0 16px;
     padding: 14px 0;
-    border-bottom: 1px solid var(--rule);
+    border-top: 1px solid var(--line);
     align-items: baseline;
 }
-.lg-row.plain { grid-template-columns: 1fr 1.8fr; }
-.lg-row .no { font-weight: 800; font-stretch: 112%; font-variant-numeric: tabular-nums; }
-.lg-row .lg-t { font-weight: 700; color: var(--ink); }
+.lg-row.plain { grid-template-columns: 14rem 1fr; }
+.lg-row:last-of-type { border-bottom: 1px solid var(--line); }
+.lg-row .no { color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+.lg-row .lg-t { font-weight: 600; color: var(--ink); }
 .lg-row .lg-d { color: var(--muted); line-height: 1.5; }
 
 .note {
-    margin-top: 3rem;
+    margin-top: 3.5rem;
     color: var(--muted);
     font-size: 0.85rem;
     line-height: 1.6;
-    max-width: 44rem;
+    max-width: 40rem;
 }
 
 @media (max-width: 800px) {
     .topbar .topnote { display: none; }
-    .hero-title { font-size: 2.3rem; }
+    .hero-title { font-size: 2.2rem; margin-top: 2.5rem; }
     .lg-row, .lg-row.plain { grid-template-columns: 1fr; gap: 2px; }
 }
 
 /* ---------- Halaman prediksi ---------- */
 .page-title {
-    font-weight: 800;
-    font-stretch: 112%;
-    font-size: 2.2rem;
-    letter-spacing: -0.015em;
+    font-weight: 600;
+    font-size: 2rem;
+    letter-spacing: -0.02em;
     color: var(--ink);
-    margin: 1.4rem 0 0.2rem 0;
+    margin: 1.6rem 0 0.2rem 0;
 }
-.page-sub { color: var(--muted); margin-bottom: 1.2rem; }
+.page-sub { color: var(--muted); margin-bottom: 1.4rem; }
 
 [class*="st-key-card"] {
-    background: var(--sheet);
-    border: 1px solid rgba(16, 27, 51, 0.35);
-    border-radius: 2px;
-    padding: 18px 24px 12px 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 20px 24px 12px 24px;
     margin-bottom: 14px;
 }
-.card-title {
-    font-weight: 800;
-    font-stretch: 110%;
-    font-size: 1.1rem;
-    color: var(--ink);
-    padding-bottom: 6px;
-    margin-bottom: 4px;
-    border-bottom: 3px double var(--ink);
-}
-.card-sub { color: var(--muted); font-size: 0.88rem; margin: 8px 0 14px 0; }
+.card-title { font-weight: 600; font-size: 1.05rem; color: var(--ink); }
+.card-sub { color: var(--muted); font-size: 0.88rem; margin: 2px 0 16px 0; }
 
-[data-testid="stWidgetLabel"] p { font-weight: 600; color: var(--ink); font-size: 0.9rem; }
+[data-testid="stWidgetLabel"] p { font-weight: 500; color: var(--ink); font-size: 0.9rem; }
 
 [data-testid="stNumberInputContainer"],
 [data-testid="stTextInputRootElement"],
 [data-testid="stSelectbox"] [data-baseweb="select"] > div:first-child,
 [data-testid="stSelectbox"] .react-aria-ComboBox > div[role="group"] {
     background: #FFFFFF !important;
-    border: 1px solid rgba(16, 27, 51, 0.6) !important;
-    border-radius: 2px !important;
+    border: 1px solid var(--line-strong) !important;
+    border-radius: 6px !important;
 }
 
 [data-testid="stMetric"] {
     background: transparent;
     border: none;
-    border-bottom: 1px dotted rgba(16, 27, 51, 0.55);
-    border-radius: 0;
-    padding: 6px 0 8px 0;
+    padding: 4px 0 8px 0;
 }
-[data-testid="stMetricLabel"] p { color: var(--muted); font-size: 0.85rem; font-weight: 500; }
-[data-testid="stMetricValue"] { font-weight: 800; font-size: 1.55rem; font-variant-numeric: tabular-nums; color: var(--ink); }
+[data-testid="stMetricLabel"] p { color: var(--muted); font-size: 0.85rem; font-weight: 400; }
+[data-testid="stMetricValue"] { font-weight: 600; font-size: 1.5rem; font-variant-numeric: tabular-nums; color: var(--ink); }
 [data-testid="stMetricValue"] * { overflow: visible !important; text-overflow: clip !important; }
 
 button[data-testid="stBaseButton-primary"],
 button[kind="primary"] {
     background: var(--ink) !important;
-    color: var(--sheet) !important;
+    color: #FFFFFF !important;
     border: 1px solid var(--ink) !important;
-    border-radius: 2px !important;
-    font-weight: 700 !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
     padding: 0.65rem 1.4rem !important;
 }
 button[data-testid="stBaseButton-primary"]:hover,
@@ -267,29 +174,33 @@ button[kind="primary"]:hover { opacity: 0.88; }
 button[data-testid="stBaseButton-secondary"],
 button[kind="secondary"] {
     background: transparent !important;
-    border: 1px solid var(--ink) !important;
+    border: 1px solid var(--line-strong) !important;
     color: var(--ink) !important;
-    border-radius: 2px !important;
-    font-weight: 600 !important;
+    border-radius: 6px !important;
+    font-weight: 500 !important;
 }
 
 .verdict {
     margin-top: 10px;
-    background: var(--sheet);
-    border: 1px solid rgba(16, 27, 51, 0.35);
-    border-radius: 2px;
-    padding: 20px 24px 22px 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--ok);
+    border-radius: 8px;
+    padding: 22px 26px;
 }
-.verdict .v-head {
-    font-weight: 800;
-    font-stretch: 110%;
-    padding-bottom: 6px;
-    margin-bottom: 22px;
-    border-bottom: 3px double var(--ink);
+.verdict.bad { border-left-color: var(--bad); }
+.verdict .v-label { color: var(--muted); font-size: 0.85rem; }
+.verdict .v-title { font-weight: 600; font-size: 2rem; letter-spacing: -0.02em; color: var(--ok); margin: 2px 0 6px 0; }
+.verdict.bad .v-title { color: var(--bad); }
+.verdict .v-text { color: var(--muted); font-size: 0.93rem; line-height: 1.5; margin-bottom: 16px; }
+.verdict .pr {
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 0;
+    border-top: 1px solid var(--line);
     color: var(--ink);
 }
-.verdict .v-stamp { margin: 4px 0 18px 6px; }
-.verdict .v-text { color: var(--muted); font-size: 0.92rem; line-height: 1.5; margin-bottom: 12px; }
+.verdict .pr b { font-weight: 600; font-variant-numeric: tabular-nums; }
 </style>
 """
 
@@ -335,56 +246,37 @@ def halaman_beranda():
 
     bar_atas()
 
-    kiri, kanan = st.columns([1.1, 1], gap="large")
+    st.markdown(
+        "<div class='hero-title'>Perkirakan hasil pengajuan pinjaman sebelum Anda mengajukannya.</div>"
+        "<div class='hero-text'>Masukkan data pemohon dan rincian pinjaman. "
+        "Model memperkirakan apakah pengajuan diterima atau ditolak, "
+        "lengkap dengan peluangnya dan simulasi angsuran bulanan.</div>",
+        unsafe_allow_html=True
+    )
 
-    with kiri:
-        st.markdown(
-            "<div class='hero-title'>Cek dulu, baru ajukan pinjaman.</div>"
-            "<div class='hero-text'>Isi data pemohon dan rincian pinjaman. "
-            "Model memberi putusan diterima atau ditolak, lengkap dengan "
-            "persentase peluang dan simulasi angsuran bulanan.</div>",
-            unsafe_allow_html=True
-        )
-
-        st.button(
-            "Isi lembar penilaian",
-            type="primary",
-            on_click=pindah_halaman,
-            args=("prediksi",)
-        )
-
-    with kanan:
-        st.markdown(
-            "<div class='slip'>"
-            "<div class='slip-head'><span>Lembar penilaian kredit</span>"
-            "<span class='tag'>Contoh</span></div>"
-            "<div class='lr'><span>Pendapatan tahunan</span><i></i><b>$50,000.00</b></div>"
-            "<div class='lr'><span>Skor kredit</span><i></i><b>643</b></div>"
-            "<div class='lr'><span>Jumlah pinjaman</span><i></i><b>$10,000.00</b></div>"
-            "<div class='lr'><span>Suku bunga</span><i></i><b>15,0%</b></div>"
-            "<div class='lr'><span>Tunggakan 2 tahun terakhir</span><i></i><b>0</b></div>"
-            "<div class='lr total'><span>Peluang diterima</span><i></i><b>78,4%</b></div>"
-            "<div class='stamp-pos'><span class='stamp'>Diterima</span></div>"
-            "</div>",
-            unsafe_allow_html=True
-        )
+    st.button(
+        "Mulai prediksi",
+        type="primary",
+        on_click=pindah_halaman,
+        args=("prediksi",)
+    )
 
     st.markdown(
-        "<div class='sec'>Langkahnya</div>"
-        "<div class='lg-row'><b class='no'>1</b>"
-        "<span class='lg-t'>Isi lembar data</span>"
+        "<div class='sec'>Cara kerja</div>"
+        "<div class='lg-row'><span class='no'>1</span>"
+        "<span class='lg-t'>Isi data</span>"
         "<span class='lg-d'>Profil pemohon, riwayat kredit, lalu jumlah, bunga, dan tujuan pinjaman.</span></div>"
-        "<div class='lg-row'><b class='no'>2</b>"
+        "<div class='lg-row'><span class='no'>2</span>"
         "<span class='lg-t'>Periksa angsuran</span>"
         "<span class='lg-d'>Total bunga dan angsuran bulanan dihitung otomatis dengan bunga flat.</span></div>"
-        "<div class='lg-row'><b class='no'>3</b>"
-        "<span class='lg-t'>Baca putusannya</span>"
-        "<span class='lg-d'>Hasil dicap diterima atau ditolak, disertai persentase dan diagram.</span></div>",
+        "<div class='lg-row'><span class='no'>3</span>"
+        "<span class='lg-t'>Baca hasilnya</span>"
+        "<span class='lg-d'>Status diterima atau ditolak, disertai persentase peluang dan diagram.</span></div>",
         unsafe_allow_html=True
     )
 
     st.markdown(
-        "<div class='sec'>Yang diperiksa model</div>"
+        "<div class='sec'>Data yang dinilai model</div>"
         "<div class='lg-row plain'><span class='lg-t'>Pendapatan dan pekerjaan</span>"
         "<span class='lg-d'>Usia, status pekerjaan, lama bekerja, pendapatan tahunan.</span></div>"
         "<div class='lg-row plain'><span class='lg-t'>Skor dan riwayat kredit</span>"
@@ -401,7 +293,7 @@ def halaman_beranda():
     )
 
     st.markdown(
-        "<div class='note'>Putusan adalah estimasi berdasarkan pola data yang dipakai "
+        "<div class='note'>Hasil adalah estimasi berdasarkan pola data yang dipakai "
         "melatih model. Ini bukan keputusan resmi pemberi pinjaman.</div>",
         unsafe_allow_html=True
     )
@@ -422,8 +314,8 @@ def halaman_prediksi():
     )
 
     st.markdown(
-        "<div class='page-title'>Lembar penilaian kredit</div>"
-        "<div class='page-sub'>Isi semua kolom, lalu minta putusan di bagian bawah.</div>",
+        "<div class='page-title'>Data pengajuan</div>"
+        "<div class='page-sub'>Isi semua kolom, lalu jalankan prediksi di bagian bawah.</div>",
         unsafe_allow_html=True
     )
 
@@ -704,7 +596,7 @@ def halaman_prediksi():
     # --------------------------------------------------
 
     if st.button(
-        "Minta putusan",
+        "Prediksi status pinjaman",
         type="primary",
         width="stretch"
     ):
@@ -757,13 +649,13 @@ def halaman_prediksi():
                     )
 
                 st.markdown(
-                    "<div class='verdict'>"
-                    "<div class='v-head'>Putusan</div>"
-                    "<div class='v-stamp'><span class='stamp slam"
+                    "<div class='verdict"
                     + ("" if diterima else " bad")
                     + "'>"
-                    + ("Diterima" if diterima else "Ditolak")
-                    + "</span></div>"
+                    "<div class='v-label'>Hasil prediksi</div>"
+                    "<div class='v-title'>"
+                    + ("Pinjaman diterima" if diterima else "Pinjaman ditolak")
+                    + "</div>"
                     "<div class='v-text'>"
                     + (
                         "Berdasarkan data yang dimasukkan, model memperkirakan pengajuan ini disetujui."
@@ -771,7 +663,13 @@ def halaman_prediksi():
                         "Berdasarkan data yang dimasukkan, model memperkirakan pengajuan ini tidak disetujui."
                     )
                     + "</div>"
-                    + baris_prob
+                    + (
+                        "<div class='pr'><span>Peluang diterima</span><b>"
+                        + persen(prob_diterima) + "</b></div>"
+                        "<div class='pr'><span>Peluang ditolak</span><b>"
+                        + persen(prob_ditolak) + "</b></div>"
+                        if prob_diterima is not None else ""
+                    )
                     + "</div>",
                     unsafe_allow_html=True
                 )
@@ -811,8 +709,8 @@ def halaman_prediksi():
                                         "Pinjaman Diterima"
                                     ],
                                     "range": [
-                                        "#B8321F",
-                                        "#1F6F4A"
+                                        "#B54A3C",
+                                        "#2E7D5B"
                                     ]
                                 },
                                 "legend": {
