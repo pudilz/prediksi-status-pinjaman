@@ -334,7 +334,7 @@ def halaman_beranda():
     )
 
     st.button(
-        "Mulai prediksi",
+        "Mulai Prediksi",
         type="primary",
         on_click=pindah_halaman,
         args=("prediksi",)
@@ -362,7 +362,7 @@ def halaman_prediksi():
     )
 
     st.markdown(
-        "<div class='page-title'>Data pengajuan</div>"
+        "<div class='page-title'>Data Pengajuan</div>"
         "<div class='page-sub'>Isi semua kolom, lalu jalankan prediksi di bagian bawah.</div>",
         unsafe_allow_html=True
     )
@@ -381,7 +381,7 @@ def halaman_prediksi():
     with st.container(key="card_pemohon"):
 
         st.markdown(
-            "<div class='card-title'>Data pemohon</div>"
+            "<div class='card-title'>Data Pemohon</div>"
             "<div class='card-sub'>Profil, penghasilan, dan kondisi keuangan pemohon.</div>",
             unsafe_allow_html=True
         )
@@ -486,7 +486,7 @@ def halaman_prediksi():
     with st.container(key="card_pinjaman"):
 
         st.markdown(
-            "<div class='card-title'>Informasi pinjaman</div>"
+            "<div class='card-title'>Informasi Pinjaman</div>"
             "<div class='card-sub'>Rincian pinjaman yang diajukan.</div>",
             unsafe_allow_html=True
         )
@@ -541,7 +541,7 @@ def halaman_prediksi():
     with st.container(key="card_simulasi"):
 
         st.markdown(
-            "<div class='card-title'>Simulasi angsuran</div>"
+            "<div class='card-title'>Simulasi Angsuran</div>"
             "<div class='card-sub'>Dihitung dengan bunga flat berdasarkan jumlah, bunga, dan tenor.</div>",
             unsafe_allow_html=True
         )
@@ -589,7 +589,7 @@ def halaman_prediksi():
         pct_bunga = 100 - pct_pokok
 
         st.markdown(
-            "<div class='comp-label'>Komposisi total pembayaran</div>"
+            "<div class='comp-label'>Komposisi Total Pembayaran</div>"
             "<div class='bar'>"
             "<div class='bar-pokok' style='width:" + f"{pct_pokok:.2f}" + "%'></div>"
             "<div class='bar-bunga' style='width:" + f"{pct_bunga:.2f}" + "%'></div>"
@@ -601,7 +601,7 @@ def halaman_prediksi():
             unsafe_allow_html=True
         )
 
-        with st.expander("Lihat jadwal angsuran"):
+        with st.expander("Lihat Jadwal Angsuran"):
 
             baris = ""
             sisa = float(jumlah_pinjaman)
@@ -686,7 +686,7 @@ def halaman_prediksi():
     # --------------------------------------------------
 
     if st.button(
-        "Prediksi status pinjaman",
+        "Prediksi Status Pinjaman",
         type="primary",
         width="stretch"
     ):
@@ -730,9 +730,9 @@ def halaman_prediksi():
                     "<div class='bar-ok' style='width:" + f"{prob_diterima:.2f}" + "%'></div>"
                     "<div class='bar-bad' style='width:" + f"{prob_ditolak:.2f}" + "%'></div>"
                     "</div>"
-                    "<div class='pr'><span>Peluang diterima</span><b>"
+                    "<div class='pr'><span>Peluang Diterima</span><b>"
                     + persen(prob_diterima) + "</b></div>"
-                    "<div class='pr'><span>Peluang ditolak</span><b>"
+                    "<div class='pr'><span>Peluang Ditolak</span><b>"
                     + persen(prob_ditolak) + "</b></div>"
                 )
             else:
@@ -742,9 +742,9 @@ def halaman_prediksi():
                 "<div class='verdict"
                 + ("" if diterima else " bad")
                 + "'>"
-                "<div class='v-label'>Hasil prediksi</div>"
+                "<div class='v-label'>Hasil Prediksi</div>"
                 "<div class='v-title'>"
-                + ("Pinjaman diterima" if diterima else "Pinjaman ditolak")
+                + ("Pinjaman Diterima" if diterima else "Pinjaman Ditolak")
                 + "</div>"
                 "<div class='v-text'>"
                 + (
