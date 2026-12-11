@@ -310,7 +310,7 @@ def format_usd(nilai):
 def bar_atas():
     st.markdown(
         "<div class='topbar'>"
-        "<span class='brand'>Prediksi status pinjaman</span>"
+        "<span class='brand'>PREDIKSI STATUS PINJAMAN</span>"
         "<span class='topnote'>Seluruh nilai dalam USD</span>"
         "</div>",
         unsafe_allow_html=True
@@ -338,37 +338,6 @@ def halaman_beranda():
         type="primary",
         on_click=pindah_halaman,
         args=("prediksi",)
-    )
-
-    st.markdown(
-        "<div class='sec'>Cara kerja</div>"
-        "<div class='lg-row'><span class='no'>1</span>"
-        "<span class='lg-t'>Isi data</span>"
-        "<span class='lg-d'>Profil pemohon, riwayat kredit, lalu jumlah, bunga, dan tujuan pinjaman.</span></div>"
-        "<div class='lg-row'><span class='no'>2</span>"
-        "<span class='lg-t'>Periksa angsuran</span>"
-        "<span class='lg-d'>Total bunga, angsuran bulanan, komposisi pembayaran, dan jadwal angsuran dihitung otomatis dengan bunga flat.</span></div>"
-        "<div class='lg-row'><span class='no'>3</span>"
-        "<span class='lg-t'>Baca hasilnya</span>"
-        "<span class='lg-d'>Status diterima atau ditolak, disertai persentase peluangnya.</span></div>",
-        unsafe_allow_html=True
-    )
-
-    st.markdown(
-        "<div class='sec'>Data yang dinilai model</div>"
-        "<div class='lg-row plain'><span class='lg-t'>Pendapatan dan pekerjaan</span>"
-        "<span class='lg-d'>Usia, status pekerjaan, lama bekerja, pendapatan tahunan.</span></div>"
-        "<div class='lg-row plain'><span class='lg-t'>Skor dan riwayat kredit</span>"
-        "<span class='lg-d'>Skor kredit dan lama riwayat kredit.</span></div>"
-        "<div class='lg-row plain'><span class='lg-t'>Tabungan dan hutang</span>"
-        "<span class='lg-d'>Aset tabungan dan hutang yang sedang berjalan.</span></div>"
-        "<div class='lg-row plain'><span class='lg-t'>Catatan pembayaran</span>"
-        "<span class='lg-d'>Gagal bayar, tunggakan 2 tahun terakhir, catatan negatif.</span></div>"
-        "<div class='lg-row plain'><span class='lg-t'>Rincian pinjaman</span>"
-        "<span class='lg-d'>Tipe produk, tujuan, jumlah pinjaman, suku bunga.</span></div>"
-        "<div class='lg-row plain'><span class='lg-t'>Rasio beban</span>"
-        "<span class='lg-d'>Hutang dan pinjaman dibandingkan dengan pendapatan.</span></div>",
-        unsafe_allow_html=True
     )
 
     st.markdown(
