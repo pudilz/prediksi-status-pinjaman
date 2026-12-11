@@ -27,24 +27,28 @@ def pindah_halaman(nama):
 
 CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap');
 
 :root {
-    --bg: #0E1621;
-    --surface: #152030;
-    --surface-2: #1B2A3D;
-    --line: #25364A;
-    --text: #E8EEF5;
-    --muted: #93A6BA;
-    --gold: #C9A24B;
-    --ok: #3E8E6A;
-    --bad: #C0675A;
+    --paper: #EEF1EA;
+    --sheet: #F9FAF6;
+    --ink: #101B33;
+    --muted: #55607A;
+    --rule: #C5CDBF;
+    --ok: #1F6F4A;
+    --bad: #B8321F;
 }
 
 html, body, .stApp, .stApp * {
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
 }
-.stApp { background: var(--bg); }
+.stApp {
+    background-color: var(--paper);
+    background-image: repeating-linear-gradient(
+        to bottom, transparent 0, transparent 31px,
+        rgba(16, 27, 51, 0.045) 31px, rgba(16, 27, 51, 0.045) 32px
+    );
+}
 
 #MainMenu, footer { visibility: hidden; }
 header[data-testid="stHeader"] { background: transparent; }
@@ -55,196 +59,237 @@ header[data-testid="stHeader"] { background: transparent; }
     padding-bottom: 4rem !important;
 }
 
-h1, h2, h3, .serif {
-    font-family: 'IBM Plex Serif', serif !important;
-    letter-spacing: -0.01em;
-}
+h1, h2, h3 { color: var(--ink); }
 
 /* ---------- Bar atas ---------- */
 .topbar {
     display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 6px 0 18px 0;
-    border-bottom: 1px solid var(--line);
-    margin-bottom: 8px;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding-bottom: 10px;
+    border-bottom: 3px double var(--ink);
+    margin-bottom: 14px;
 }
-.topbar .brand-mark {
-    width: 32px; height: 32px;
-    border-radius: 8px;
-    background: var(--gold);
-    color: #0E1621;
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 600; font-size: 15px;
+.topbar .brand {
+    font-weight: 800;
+    font-stretch: 112%;
+    font-size: 1.05rem;
+    color: var(--ink);
 }
-.topbar .brand-name { font-weight: 600; font-size: 1.05rem; color: var(--text); }
-.topbar .brand-sub { color: var(--muted); font-size: 0.85rem; margin-left: 6px; }
+.topbar .topnote { color: var(--muted); font-size: 0.85rem; }
 
 /* ---------- Hero ---------- */
 .hero-title {
-    font-family: 'IBM Plex Serif', serif !important;
-    font-size: 2.9rem;
-    line-height: 1.12;
-    font-weight: 600;
-    color: var(--text);
-    margin: 2.2rem 0 1rem 0;
+    font-weight: 800;
+    font-stretch: 112%;
+    font-size: 3.1rem;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin: 2.6rem 0 1.2rem 0;
 }
 .hero-text {
     color: var(--muted);
-    font-size: 1.1rem;
-    line-height: 1.65;
-    max-width: 34rem;
-    margin-bottom: 1.6rem;
+    font-size: 1.08rem;
+    line-height: 1.6;
+    max-width: 30rem;
+    margin-bottom: 1.8rem;
 }
 
-.preview {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 22px 24px;
+/* ---------- Lembar contoh ---------- */
+.slip {
+    position: relative;
+    background: var(--sheet);
+    border: 1px solid rgba(16, 27, 51, 0.35);
+    border-radius: 2px;
+    padding: 20px 24px 86px 24px;
     margin-top: 2.2rem;
 }
-.preview .p-head {
-    display: flex; justify-content: space-between; align-items: center;
-    color: var(--muted); font-size: 0.85rem; margin-bottom: 14px;
+.slip-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-weight: 700;
+    font-stretch: 108%;
+    color: var(--ink);
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 3px double var(--ink);
 }
-.preview .p-tag {
-    border: 1px solid var(--line); border-radius: 999px;
-    padding: 2px 10px; font-size: 0.78rem; color: var(--muted);
+.slip-head .tag { font-weight: 500; font-stretch: 100%; font-size: 0.8rem; color: var(--muted); }
+
+.lr {
+    display: flex;
+    align-items: baseline;
+    padding: 7px 0;
+    color: var(--ink);
+    font-size: 0.97rem;
 }
-.preview .p-status {
-    font-family: 'IBM Plex Serif', serif;
-    font-size: 1.5rem; font-weight: 600; color: var(--text);
-    margin-bottom: 4px;
+.lr i {
+    flex: 1;
+    border-bottom: 1px dotted rgba(16, 27, 51, 0.55);
+    margin: 0 8px;
+    transform: translateY(-3px);
 }
-.preview .p-note { color: var(--muted); font-size: 0.9rem; margin-bottom: 18px; }
-.bar-row { margin-bottom: 12px; }
-.bar-label {
-    display: flex; justify-content: space-between;
-    font-size: 0.88rem; color: var(--text); margin-bottom: 5px;
+.lr b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.lr.total { font-weight: 700; }
+
+/* ---------- Cap ---------- */
+.stamp {
+    display: inline-block;
+    border: 4px double var(--c, var(--ok));
+    color: var(--c, var(--ok));
+    padding: 4px 18px;
+    font-weight: 800;
+    font-stretch: 125%;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 1.9rem;
+    line-height: 1.2;
+    transform: rotate(-6deg);
+    mix-blend-mode: multiply;
+    opacity: 0.92;
+    border-radius: 3px;
 }
-.bar-track { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
-.bar-fill { height: 100%; border-radius: 999px; }
+.stamp.bad { --c: var(--bad); }
+.stamp.slam { animation: slam 0.45s cubic-bezier(.2, .9, .3, 1.15) both; }
+@keyframes slam {
+    0%   { transform: rotate(-14deg) scale(1.9); opacity: 0; }
+    55%  { opacity: 1; }
+    100% { transform: rotate(-6deg) scale(1); opacity: 0.92; }
+}
+@media (prefers-reduced-motion: reduce) { .stamp.slam { animation: none; } }
+
+.slip .stamp-pos { position: absolute; right: 22px; bottom: 18px; }
 
 /* ---------- Bagian umum ---------- */
-.section-title {
-    font-family: 'IBM Plex Serif', serif;
-    font-size: 1.55rem; font-weight: 600;
-    color: var(--text);
-    margin: 3.2rem 0 0.4rem 0;
+.sec {
+    font-weight: 800;
+    font-stretch: 110%;
+    font-size: 1.35rem;
+    color: var(--ink);
+    border-top: 3px double var(--ink);
+    padding-top: 10px;
+    margin: 3.4rem 0 0.6rem 0;
 }
-.section-sub { color: var(--muted); margin-bottom: 1.4rem; max-width: 40rem; line-height: 1.6; }
+.sec-sub { color: var(--muted); margin-bottom: 0.6rem; }
 
-.step {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 20px 22px;
-    height: 100%;
-}
-.step .num {
-    width: 30px; height: 30px; border-radius: 50%;
-    border: 1px solid var(--gold); color: var(--gold);
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 600; font-size: 0.9rem; margin-bottom: 12px;
-}
-.step .st-title { font-weight: 600; color: var(--text); margin-bottom: 4px; }
-.step .st-text { color: var(--muted); font-size: 0.93rem; line-height: 1.55; }
-
-.factors {
+.lg-row {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    overflow: hidden;
-    background: var(--surface);
+    grid-template-columns: 2.2rem 1fr 1.8fr;
+    gap: 0 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
 }
-.factor { padding: 20px 22px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.factor:nth-child(3n) { border-right: none; }
-.factor:nth-last-child(-n+3) { border-bottom: none; }
-.factor .f-title { font-weight: 600; color: var(--text); margin-bottom: 4px; }
-.factor .f-text { color: var(--muted); font-size: 0.9rem; line-height: 1.55; }
+.lg-row.plain { grid-template-columns: 1fr 1.8fr; }
+.lg-row .no { font-weight: 800; font-stretch: 112%; font-variant-numeric: tabular-nums; }
+.lg-row .lg-t { font-weight: 700; color: var(--ink); }
+.lg-row .lg-d { color: var(--muted); line-height: 1.5; }
 
 .note {
     margin-top: 3rem;
-    padding-top: 1.2rem;
-    border-top: 1px solid var(--line);
     color: var(--muted);
     font-size: 0.85rem;
     line-height: 1.6;
+    max-width: 44rem;
 }
 
 @media (max-width: 800px) {
-    .hero-title { font-size: 2.1rem; }
-    .factors { grid-template-columns: 1fr; }
-    .factor { border-right: none !important; border-bottom: 1px solid var(--line) !important; }
-    .factor:last-child { border-bottom: none !important; }
+    .topbar .topnote { display: none; }
+    .hero-title { font-size: 2.3rem; }
+    .lg-row, .lg-row.plain { grid-template-columns: 1fr; gap: 2px; }
 }
 
 /* ---------- Halaman prediksi ---------- */
 .page-title {
-    font-family: 'IBM Plex Serif', serif;
-    font-size: 2rem; font-weight: 600; color: var(--text);
-    margin: 1.6rem 0 0.3rem 0;
+    font-weight: 800;
+    font-stretch: 112%;
+    font-size: 2.2rem;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin: 1.4rem 0 0.2rem 0;
 }
-.page-sub { color: var(--muted); margin-bottom: 1.4rem; }
+.page-sub { color: var(--muted); margin-bottom: 1.2rem; }
 
 [class*="st-key-card"] {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 22px 24px 14px 24px;
+    background: var(--sheet);
+    border: 1px solid rgba(16, 27, 51, 0.35);
+    border-radius: 2px;
+    padding: 18px 24px 12px 24px;
     margin-bottom: 14px;
 }
 .card-title {
-    font-family: 'IBM Plex Serif', serif;
-    font-size: 1.15rem; font-weight: 600; color: var(--text);
-    margin-bottom: 2px;
+    font-weight: 800;
+    font-stretch: 110%;
+    font-size: 1.1rem;
+    color: var(--ink);
+    padding-bottom: 6px;
+    margin-bottom: 4px;
+    border-bottom: 3px double var(--ink);
 }
-.card-sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 14px; }
+.card-sub { color: var(--muted); font-size: 0.88rem; margin: 8px 0 14px 0; }
+
+[data-testid="stWidgetLabel"] p { font-weight: 600; color: var(--ink); font-size: 0.9rem; }
+
+[data-testid="stNumberInputContainer"],
+[data-testid="stTextInputRootElement"],
+[data-testid="stSelectbox"] [data-baseweb="select"] > div:first-child,
+[data-testid="stSelectbox"] .react-aria-ComboBox > div[role="group"] {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(16, 27, 51, 0.6) !important;
+    border-radius: 2px !important;
+}
 
 [data-testid="stMetric"] {
-    background: var(--surface-2);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 12px 16px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px dotted rgba(16, 27, 51, 0.55);
+    border-radius: 0;
+    padding: 6px 0 8px 0;
 }
-[data-testid="stMetricLabel"] p { color: var(--muted); font-size: 0.85rem; }
+[data-testid="stMetricLabel"] p { color: var(--muted); font-size: 0.85rem; font-weight: 500; }
+[data-testid="stMetricValue"] { font-weight: 800; font-size: 1.55rem; font-variant-numeric: tabular-nums; color: var(--ink); }
+[data-testid="stMetricValue"] * { overflow: visible !important; text-overflow: clip !important; }
 
 button[data-testid="stBaseButton-primary"],
 button[kind="primary"] {
-    background: var(--gold) !important;
-    color: #0E1621 !important;
-    border: none !important;
-    font-weight: 600 !important;
-    border-radius: 8px !important;
-    padding: 0.6rem 1.2rem !important;
+    background: var(--ink) !important;
+    color: var(--sheet) !important;
+    border: 1px solid var(--ink) !important;
+    border-radius: 2px !important;
+    font-weight: 700 !important;
+    padding: 0.65rem 1.4rem !important;
 }
 button[data-testid="stBaseButton-primary"]:hover,
-button[kind="primary"]:hover { filter: brightness(1.08); }
+button[kind="primary"]:hover { opacity: 0.88; }
 button[data-testid="stBaseButton-secondary"],
 button[kind="secondary"] {
     background: transparent !important;
-    border: 1px solid var(--line) !important;
-    color: var(--text) !important;
-    border-radius: 8px !important;
+    border: 1px solid var(--ink) !important;
+    color: var(--ink) !important;
+    border-radius: 2px !important;
+    font-weight: 600 !important;
 }
-button[data-testid="stBaseButton-secondary"]:hover,
-button[kind="secondary"]:hover { border-color: var(--gold) !important; color: var(--gold) !important; }
 
 .verdict {
-    border: 1px solid var(--line);
-    border-left: 5px solid var(--ok);
-    background: var(--surface);
-    border-radius: 12px;
-    padding: 20px 24px;
-    margin: 6px 0 16px 0;
+    margin-top: 10px;
+    background: var(--sheet);
+    border: 1px solid rgba(16, 27, 51, 0.35);
+    border-radius: 2px;
+    padding: 20px 24px 22px 24px;
 }
-.verdict.bad { border-left-color: var(--bad); }
-.verdict .v-label { color: var(--muted); font-size: 0.85rem; margin-bottom: 4px; }
-.verdict .v-title { font-family: 'IBM Plex Serif', serif; font-size: 1.7rem; font-weight: 600; color: var(--text); }
-.verdict .v-text { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+.verdict .v-head {
+    font-weight: 800;
+    font-stretch: 110%;
+    padding-bottom: 6px;
+    margin-bottom: 22px;
+    border-bottom: 3px double var(--ink);
+    color: var(--ink);
+}
+.verdict .v-stamp { margin: 4px 0 18px 6px; }
+.verdict .v-text { color: var(--muted); font-size: 0.92rem; line-height: 1.5; margin-bottom: 12px; }
 </style>
 """
 
@@ -275,9 +320,8 @@ def format_usd(nilai):
 def bar_atas():
     st.markdown(
         "<div class='topbar'>"
-        "<div class='brand-mark'>P</div>"
-        "<span class='brand-name'>Prediksi Pinjaman</span>"
-        "<span class='brand-sub'>Penilaian awal status pengajuan</span>"
+        "<span class='brand'>Prediksi status pinjaman</span>"
+        "<span class='topnote'>Seluruh nilai dalam USD</span>"
         "</div>",
         unsafe_allow_html=True
     )
@@ -291,19 +335,19 @@ def halaman_beranda():
 
     bar_atas()
 
-    kiri, kanan = st.columns([1.15, 1], gap="large")
+    kiri, kanan = st.columns([1.1, 1], gap="large")
 
     with kiri:
         st.markdown(
-            "<div class='hero-title'>Ketahui peluang pinjaman diterima sebelum mengajukan</div>"
-            "<div class='hero-text'>Masukkan data pemohon dan rincian pinjaman. "
-            "Model machine learning menghitung perkiraan status pengajuan "
-            "beserta probabilitasnya, dilengkapi simulasi angsuran bulanan.</div>",
+            "<div class='hero-title'>Cek dulu, baru ajukan pinjaman.</div>"
+            "<div class='hero-text'>Isi data pemohon dan rincian pinjaman. "
+            "Model memberi putusan diterima atau ditolak, lengkap dengan "
+            "persentase peluang dan simulasi angsuran bulanan.</div>",
             unsafe_allow_html=True
         )
 
         st.button(
-            "Mulai prediksi",
+            "Isi lembar penilaian",
             type="primary",
             on_click=pindah_halaman,
             args=("prediksi",)
@@ -311,89 +355,54 @@ def halaman_beranda():
 
     with kanan:
         st.markdown(
-            "<div class='preview'>"
-            "<div class='p-head'><span>Hasil prediksi</span>"
-            "<span class='p-tag'>Contoh tampilan</span></div>"
-            "<div class='p-status'>Pinjaman diterima</div>"
-            "<div class='p-note'>Peluang diterima lebih tinggi daripada ditolak.</div>"
-            "<div class='bar-row'>"
-            "<div class='bar-label'><span>Diterima</span><span>78,4%</span></div>"
-            "<div class='bar-track'><div class='bar-fill' style='width:78.4%; background:#3E8E6A;'></div></div>"
-            "</div>"
-            "<div class='bar-row'>"
-            "<div class='bar-label'><span>Ditolak</span><span>21,6%</span></div>"
-            "<div class='bar-track'><div class='bar-fill' style='width:21.6%; background:#C0675A;'></div></div>"
-            "</div>"
+            "<div class='slip'>"
+            "<div class='slip-head'><span>Lembar penilaian kredit</span>"
+            "<span class='tag'>Contoh</span></div>"
+            "<div class='lr'><span>Pendapatan tahunan</span><i></i><b>$50,000.00</b></div>"
+            "<div class='lr'><span>Skor kredit</span><i></i><b>643</b></div>"
+            "<div class='lr'><span>Jumlah pinjaman</span><i></i><b>$10,000.00</b></div>"
+            "<div class='lr'><span>Suku bunga</span><i></i><b>15,0%</b></div>"
+            "<div class='lr'><span>Tunggakan 2 tahun terakhir</span><i></i><b>0</b></div>"
+            "<div class='lr total'><span>Peluang diterima</span><i></i><b>78,4%</b></div>"
+            "<div class='stamp-pos'><span class='stamp'>Diterima</span></div>"
             "</div>",
             unsafe_allow_html=True
         )
 
-    # ---------- Cara kerja ----------
     st.markdown(
-        "<div class='section-title'>Cara kerja</div>"
-        "<div class='section-sub'>Tiga langkah, tanpa perlu membuat akun.</div>",
-        unsafe_allow_html=True
-    )
-
-    s1, s2, s3 = st.columns(3, gap="medium")
-
-    with s1:
-        st.markdown(
-            "<div class='step'><div class='num'>1</div>"
-            "<div class='st-title'>Isi data</div>"
-            "<div class='st-text'>Data pemohon seperti pendapatan, skor kredit, dan riwayat "
-            "kredit, lalu jumlah, bunga, dan tujuan pinjaman.</div></div>",
-            unsafe_allow_html=True
-        )
-
-    with s2:
-        st.markdown(
-            "<div class='step'><div class='num'>2</div>"
-            "<div class='st-title'>Cek simulasi angsuran</div>"
-            "<div class='st-text'>Total bunga, total pembayaran, dan angsuran per bulan "
-            "dihitung otomatis dengan bunga flat.</div></div>",
-            unsafe_allow_html=True
-        )
-
-    with s3:
-        st.markdown(
-            "<div class='step'><div class='num'>3</div>"
-            "<div class='st-title'>Lihat hasil prediksi</div>"
-            "<div class='st-text'>Status diterima atau ditolak, ditampilkan bersama "
-            "persentase probabilitas dan diagram.</div></div>",
-            unsafe_allow_html=True
-        )
-
-    # ---------- Data yang dinilai ----------
-    st.markdown(
-        "<div class='section-title'>Data yang dinilai model</div>"
-        "<div class='section-sub'>Prediksi didasarkan pada gabungan profil pemohon, "
-        "riwayat kredit, dan rincian pinjaman yang diajukan.</div>",
+        "<div class='sec'>Langkahnya</div>"
+        "<div class='lg-row'><b class='no'>1</b>"
+        "<span class='lg-t'>Isi lembar data</span>"
+        "<span class='lg-d'>Profil pemohon, riwayat kredit, lalu jumlah, bunga, dan tujuan pinjaman.</span></div>"
+        "<div class='lg-row'><b class='no'>2</b>"
+        "<span class='lg-t'>Periksa angsuran</span>"
+        "<span class='lg-d'>Total bunga dan angsuran bulanan dihitung otomatis dengan bunga flat.</span></div>"
+        "<div class='lg-row'><b class='no'>3</b>"
+        "<span class='lg-t'>Baca putusannya</span>"
+        "<span class='lg-d'>Hasil dicap diterima atau ditolak, disertai persentase dan diagram.</span></div>",
         unsafe_allow_html=True
     )
 
     st.markdown(
-        "<div class='factors'>"
-        "<div class='factor'><div class='f-title'>Pendapatan dan pekerjaan</div>"
-        "<div class='f-text'>Usia, status pekerjaan, lama bekerja, dan pendapatan tahunan.</div></div>"
-        "<div class='factor'><div class='f-title'>Skor dan riwayat kredit</div>"
-        "<div class='f-text'>Skor kredit dan lama riwayat kredit pemohon.</div></div>"
-        "<div class='factor'><div class='f-title'>Tabungan dan hutang</div>"
-        "<div class='f-text'>Aset tabungan dan hutang yang sedang berjalan.</div></div>"
-        "<div class='factor'><div class='f-title'>Catatan pembayaran</div>"
-        "<div class='f-text'>Gagal bayar, tunggakan 2 tahun terakhir, dan catatan negatif.</div></div>"
-        "<div class='factor'><div class='f-title'>Rincian pinjaman</div>"
-        "<div class='f-text'>Tipe produk, tujuan, jumlah pinjaman, dan suku bunga.</div></div>"
-        "<div class='factor'><div class='f-title'>Rasio beban</div>"
-        "<div class='f-text'>Perbandingan hutang dan pinjaman terhadap pendapatan.</div></div>"
-        "</div>",
+        "<div class='sec'>Yang diperiksa model</div>"
+        "<div class='lg-row plain'><span class='lg-t'>Pendapatan dan pekerjaan</span>"
+        "<span class='lg-d'>Usia, status pekerjaan, lama bekerja, pendapatan tahunan.</span></div>"
+        "<div class='lg-row plain'><span class='lg-t'>Skor dan riwayat kredit</span>"
+        "<span class='lg-d'>Skor kredit dan lama riwayat kredit.</span></div>"
+        "<div class='lg-row plain'><span class='lg-t'>Tabungan dan hutang</span>"
+        "<span class='lg-d'>Aset tabungan dan hutang yang sedang berjalan.</span></div>"
+        "<div class='lg-row plain'><span class='lg-t'>Catatan pembayaran</span>"
+        "<span class='lg-d'>Gagal bayar, tunggakan 2 tahun terakhir, catatan negatif.</span></div>"
+        "<div class='lg-row plain'><span class='lg-t'>Rincian pinjaman</span>"
+        "<span class='lg-d'>Tipe produk, tujuan, jumlah pinjaman, suku bunga.</span></div>"
+        "<div class='lg-row plain'><span class='lg-t'>Rasio beban</span>"
+        "<span class='lg-d'>Hutang dan pinjaman dibandingkan dengan pendapatan.</span></div>",
         unsafe_allow_html=True
     )
 
     st.markdown(
-        "<div class='note'>Hasil prediksi adalah estimasi berdasarkan pola data yang "
-        "digunakan untuk melatih model. Hasil ini bukan keputusan resmi dari pemberi "
-        "pinjaman. Seluruh nilai dalam USD.</div>",
+        "<div class='note'>Putusan adalah estimasi berdasarkan pola data yang dipakai "
+        "melatih model. Ini bukan keputusan resmi pemberi pinjaman.</div>",
         unsafe_allow_html=True
     )
 
@@ -413,8 +422,8 @@ def halaman_prediksi():
     )
 
     st.markdown(
-        "<div class='page-title'>Prediksi status pinjaman</div>"
-        "<div class='page-sub'>Lengkapi data di bawah ini, lalu jalankan prediksi.</div>",
+        "<div class='page-title'>Lembar penilaian kredit</div>"
+        "<div class='page-sub'>Isi semua kolom, lalu minta putusan di bagian bawah.</div>",
         unsafe_allow_html=True
     )
 
@@ -695,7 +704,7 @@ def halaman_prediksi():
     # --------------------------------------------------
 
     if st.button(
-        "Prediksi status pinjaman",
+        "Minta putusan",
         type="primary",
         width="stretch"
     ):
@@ -705,24 +714,6 @@ def halaman_prediksi():
             hasil = model.predict(data)[0]
 
             diterima = int(hasil) == 1
-
-            st.markdown(
-                "<div class='verdict"
-                + ("" if diterima else " bad")
-                + "'>"
-                "<div class='v-label'>Hasil prediksi</div>"
-                "<div class='v-title'>"
-                + ("Pinjaman diterima" if diterima else "Pinjaman ditolak")
-                + "</div>"
-                "<div class='v-text'>"
-                + (
-                    "Berdasarkan data yang dimasukkan, model memperkirakan pengajuan ini disetujui."
-                    if diterima else
-                    "Berdasarkan data yang dimasukkan, model memperkirakan pengajuan ini tidak disetujui."
-                )
-                + "</div></div>",
-                unsafe_allow_html=True
-            )
 
             if hasattr(model, "predict_proba"):
 
@@ -744,21 +735,50 @@ def halaman_prediksi():
                     probabilitas_kelas.get(1, 0) * 100
                 )
 
-                kiri, kanan = st.columns([1, 1.2], gap="large")
+            else:
+                prob_ditolak = None
+                prob_diterima = None
 
-                with kiri:
+            def persen(x):
+                return f"{x:.2f}%".replace(".", ",")
 
-                    st.metric(
-                        label="Probabilitas diterima",
-                        value=f"{prob_diterima:.2f}%"
+            kiri, kanan = st.columns([1, 1.1], gap="large")
+
+            with kiri:
+
+                baris_prob = ""
+
+                if prob_diterima is not None:
+                    baris_prob = (
+                        "<div class='lr'><span>Peluang diterima</span><i></i><b>"
+                        + persen(prob_diterima) + "</b></div>"
+                        "<div class='lr'><span>Peluang ditolak</span><i></i><b>"
+                        + persen(prob_ditolak) + "</b></div>"
                     )
 
-                    st.metric(
-                        label="Probabilitas ditolak",
-                        value=f"{prob_ditolak:.2f}%"
+                st.markdown(
+                    "<div class='verdict'>"
+                    "<div class='v-head'>Putusan</div>"
+                    "<div class='v-stamp'><span class='stamp slam"
+                    + ("" if diterima else " bad")
+                    + "'>"
+                    + ("Diterima" if diterima else "Ditolak")
+                    + "</span></div>"
+                    "<div class='v-text'>"
+                    + (
+                        "Berdasarkan data yang dimasukkan, model memperkirakan pengajuan ini disetujui."
+                        if diterima else
+                        "Berdasarkan data yang dimasukkan, model memperkirakan pengajuan ini tidak disetujui."
                     )
+                    + "</div>"
+                    + baris_prob
+                    + "</div>",
+                    unsafe_allow_html=True
+                )
 
-                with kanan:
+            with kanan:
+
+                if prob_diterima is not None:
 
                     chart_data = pd.DataFrame({
                         "Status Pinjaman": [
@@ -791,8 +811,8 @@ def halaman_prediksi():
                                         "Pinjaman Diterima"
                                     ],
                                     "range": [
-                                        "#C0675A",
-                                        "#3E8E6A"
+                                        "#B8321F",
+                                        "#1F6F4A"
                                     ]
                                 },
                                 "legend": {
